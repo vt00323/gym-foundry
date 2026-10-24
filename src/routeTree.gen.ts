@@ -15,6 +15,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedExerciciosRouteImport } from './routes/_authenticated/exercicios'
 import { Route as AuthenticatedPlanoRouteImport } from './routes/_authenticated/plano'
+import { Route as AuthenticatedTreinoRouteImport } from './routes/_authenticated/treino'
 import { Route as AuthenticatedRotinaIdRouteImport } from './routes/_authenticated/rotina.$id'
 
 const IndexRoute = IndexRouteImport.update({
@@ -46,6 +47,11 @@ const AuthenticatedPlanoRoute = AuthenticatedPlanoRouteImport.update({
   path: '/plano',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedTreinoRoute = AuthenticatedTreinoRouteImport.update({
+  id: '/treino',
+  path: '/treino',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedRotinaIdRoute = AuthenticatedRotinaIdRouteImport.update({
   id: '/rotina/$id',
   path: '/rotina/$id',
@@ -58,6 +64,7 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof ResetPasswordRoute
   '/exercicios': typeof AuthenticatedExerciciosRoute
   '/plano': typeof AuthenticatedPlanoRoute
+  '/treino': typeof AuthenticatedTreinoRoute
   '/rotina/$id': typeof AuthenticatedRotinaIdRoute
 }
 export interface FileRoutesByTo {
@@ -66,6 +73,7 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/exercicios': typeof AuthenticatedExerciciosRoute
   '/plano': typeof AuthenticatedPlanoRoute
+  '/treino': typeof AuthenticatedTreinoRoute
   '/rotina/$id': typeof AuthenticatedRotinaIdRoute
 }
 export interface FileRoutesById {
@@ -76,15 +84,28 @@ export interface FileRoutesById {
   '/reset-password': typeof ResetPasswordRoute
   '/_authenticated/exercicios': typeof AuthenticatedExerciciosRoute
   '/_authenticated/plano': typeof AuthenticatedPlanoRoute
+  '/_authenticated/treino': typeof AuthenticatedTreinoRoute
   '/_authenticated/rotina/$id': typeof AuthenticatedRotinaIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/auth' | '/reset-password' | '/exercicios' | '/plano' | '/rotina/$id'
+    | '/'
+    | '/auth'
+    | '/reset-password'
+    | '/exercicios'
+    | '/plano'
+    | '/treino'
+    | '/rotina/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
-    '/' | '/auth' | '/reset-password' | '/exercicios' | '/plano' | '/rotina/$id'
+    | '/'
+    | '/auth'
+    | '/reset-password'
+    | '/exercicios'
+    | '/plano'
+    | '/treino'
+    | '/rotina/$id'
   id:
     | '__root__'
     | '/'
@@ -93,6 +114,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/_authenticated/exercicios'
     | '/_authenticated/plano'
+    | '/_authenticated/treino'
     | '/_authenticated/rotina/$id'
   fileRoutesById: FileRoutesById
 }
@@ -147,6 +169,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedPlanoRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/treino': {
+      id: '/_authenticated/treino'
+      path: '/treino'
+      fullPath: '/treino'
+      preLoaderRoute: typeof AuthenticatedTreinoRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/rotina/$id': {
       id: '/_authenticated/rotina/$id'
       path: '/rotina/$id'
@@ -160,12 +189,14 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedExerciciosRoute: typeof AuthenticatedExerciciosRoute
   AuthenticatedPlanoRoute: typeof AuthenticatedPlanoRoute
+  AuthenticatedTreinoRoute: typeof AuthenticatedTreinoRoute
   AuthenticatedRotinaIdRoute: typeof AuthenticatedRotinaIdRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedExerciciosRoute: AuthenticatedExerciciosRoute,
   AuthenticatedPlanoRoute: AuthenticatedPlanoRoute,
+  AuthenticatedTreinoRoute: AuthenticatedTreinoRoute,
   AuthenticatedRotinaIdRoute: AuthenticatedRotinaIdRoute,
 }
 
