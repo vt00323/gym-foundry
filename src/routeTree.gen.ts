@@ -14,6 +14,8 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedExerciciosRouteImport } from './routes/_authenticated/exercicios'
+import { Route as AuthenticatedPlanoRouteImport } from './routes/_authenticated/plano'
+import { Route as AuthenticatedRotinaIdRouteImport } from './routes/_authenticated/rotina.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -39,18 +41,32 @@ const AuthenticatedExerciciosRoute = AuthenticatedExerciciosRouteImport.update({
   path: '/exercicios',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedPlanoRoute = AuthenticatedPlanoRouteImport.update({
+  id: '/plano',
+  path: '/plano',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedRotinaIdRoute = AuthenticatedRotinaIdRouteImport.update({
+  id: '/rotina/$id',
+  path: '/rotina/$id',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
   '/exercicios': typeof AuthenticatedExerciciosRoute
+  '/plano': typeof AuthenticatedPlanoRoute
+  '/rotina/$id': typeof AuthenticatedRotinaIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
   '/exercicios': typeof AuthenticatedExerciciosRoute
+  '/plano': typeof AuthenticatedPlanoRoute
+  '/rotina/$id': typeof AuthenticatedRotinaIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -59,12 +75,16 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
   '/_authenticated/exercicios': typeof AuthenticatedExerciciosRoute
+  '/_authenticated/plano': typeof AuthenticatedPlanoRoute
+  '/_authenticated/rotina/$id': typeof AuthenticatedRotinaIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/auth' | '/reset-password' | '/exercicios'
+  fullPaths:
+    '/' | '/auth' | '/reset-password' | '/exercicios' | '/plano' | '/rotina/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/auth' | '/reset-password' | '/exercicios'
+  to:
+    '/' | '/auth' | '/reset-password' | '/exercicios' | '/plano' | '/rotina/$id'
   id:
     | '__root__'
     | '/'
@@ -72,6 +92,8 @@ export interface FileRouteTypes {
     | '/auth'
     | '/reset-password'
     | '/_authenticated/exercicios'
+    | '/_authenticated/plano'
+    | '/_authenticated/rotina/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -118,15 +140,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedExerciciosRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/plano': {
+      id: '/_authenticated/plano'
+      path: '/plano'
+      fullPath: '/plano'
+      preLoaderRoute: typeof AuthenticatedPlanoRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/rotina/$id': {
+      id: '/_authenticated/rotina/$id'
+      path: '/rotina/$id'
+      fullPath: '/rotina/$id'
+      preLoaderRoute: typeof AuthenticatedRotinaIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedExerciciosRoute: typeof AuthenticatedExerciciosRoute
+  AuthenticatedPlanoRoute: typeof AuthenticatedPlanoRoute
+  AuthenticatedRotinaIdRoute: typeof AuthenticatedRotinaIdRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedExerciciosRoute: AuthenticatedExerciciosRoute,
+  AuthenticatedPlanoRoute: AuthenticatedPlanoRoute,
+  AuthenticatedRotinaIdRoute: AuthenticatedRotinaIdRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
