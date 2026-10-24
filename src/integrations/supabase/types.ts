@@ -14,7 +14,166 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      body_weights: {
+        Row: {
+          created_at: string
+          id: string
+          measured_on: string
+          user_id: string
+          weight: number
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          measured_on?: string
+          user_id: string
+          weight: number
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          measured_on?: string
+          user_id?: string
+          weight?: number
+        }
+        Relationships: []
+      }
+      plan_days: {
+        Row: {
+          routine_id: string
+          user_id: string
+          weekday: number
+        }
+        Insert: {
+          routine_id: string
+          user_id: string
+          weekday: number
+        }
+        Update: {
+          routine_id?: string
+          user_id?: string
+          weekday?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "plan_days_routine_id_fkey"
+            columns: ["routine_id"]
+            isOneToOne: false
+            referencedRelation: "routines"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          default_rest: number
+          display_name: string | null
+          goal_weight: number | null
+          id: string
+          unit: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          default_rest?: number
+          display_name?: string | null
+          goal_weight?: number | null
+          id: string
+          unit?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          default_rest?: number
+          display_name?: string | null
+          goal_weight?: number | null
+          id?: string
+          unit?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      routines: {
+        Row: {
+          created_at: string
+          exercises: Json
+          id: string
+          name: string
+          position: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          exercises?: Json
+          id?: string
+          name: string
+          position?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          exercises?: Json
+          id?: string
+          name?: string
+          position?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      workouts: {
+        Row: {
+          created_at: string
+          duration_sec: number
+          exercises: Json
+          id: string
+          name: string
+          notes: string | null
+          routine_id: string | null
+          started_at: string
+          total_sets: number
+          total_volume: number
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          duration_sec?: number
+          exercises?: Json
+          id?: string
+          name: string
+          notes?: string | null
+          routine_id?: string | null
+          started_at?: string
+          total_sets?: number
+          total_volume?: number
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          duration_sec?: number
+          exercises?: Json
+          id?: string
+          name?: string
+          notes?: string | null
+          routine_id?: string | null
+          started_at?: string
+          total_sets?: number
+          total_volume?: number
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "workouts_routine_id_fkey"
+            columns: ["routine_id"]
+            isOneToOne: false
+            referencedRelation: "routines"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
