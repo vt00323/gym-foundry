@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 import { CalendarDays, ChevronRight, Flame, Moon, Play, Sparkles, User, Zap } from "lucide-react";
@@ -16,7 +16,6 @@ import { WEEKDAYS, WEEKDAYS_SHORT } from "@/lib/starter";
 import { dayKey, weekStart, weekStreak } from "@/lib/stats";
 import { buildWorkout } from "@/lib/workout-builder";
 import { cn } from "@/lib/utils";
-import { useNavigate } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/_authenticated/inicio")({
   head: () => ({

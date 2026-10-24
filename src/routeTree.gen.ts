@@ -14,6 +14,7 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedExerciciosRouteImport } from './routes/_authenticated/exercicios'
+import { Route as AuthenticatedInicioRouteImport } from './routes/_authenticated/inicio'
 import { Route as AuthenticatedPlanoRouteImport } from './routes/_authenticated/plano'
 import { Route as AuthenticatedTreinoRouteImport } from './routes/_authenticated/treino'
 import { Route as AuthenticatedRotinaIdRouteImport } from './routes/_authenticated/rotina.$id'
@@ -42,6 +43,11 @@ const AuthenticatedExerciciosRoute = AuthenticatedExerciciosRouteImport.update({
   path: '/exercicios',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedInicioRoute = AuthenticatedInicioRouteImport.update({
+  id: '/inicio',
+  path: '/inicio',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedPlanoRoute = AuthenticatedPlanoRouteImport.update({
   id: '/plano',
   path: '/plano',
@@ -63,6 +69,7 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
   '/exercicios': typeof AuthenticatedExerciciosRoute
+  '/inicio': typeof AuthenticatedInicioRoute
   '/plano': typeof AuthenticatedPlanoRoute
   '/treino': typeof AuthenticatedTreinoRoute
   '/rotina/$id': typeof AuthenticatedRotinaIdRoute
@@ -72,6 +79,7 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
   '/exercicios': typeof AuthenticatedExerciciosRoute
+  '/inicio': typeof AuthenticatedInicioRoute
   '/plano': typeof AuthenticatedPlanoRoute
   '/treino': typeof AuthenticatedTreinoRoute
   '/rotina/$id': typeof AuthenticatedRotinaIdRoute
@@ -83,6 +91,7 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
   '/_authenticated/exercicios': typeof AuthenticatedExerciciosRoute
+  '/_authenticated/inicio': typeof AuthenticatedInicioRoute
   '/_authenticated/plano': typeof AuthenticatedPlanoRoute
   '/_authenticated/treino': typeof AuthenticatedTreinoRoute
   '/_authenticated/rotina/$id': typeof AuthenticatedRotinaIdRoute
@@ -94,6 +103,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/reset-password'
     | '/exercicios'
+    | '/inicio'
     | '/plano'
     | '/treino'
     | '/rotina/$id'
@@ -103,6 +113,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/reset-password'
     | '/exercicios'
+    | '/inicio'
     | '/plano'
     | '/treino'
     | '/rotina/$id'
@@ -113,6 +124,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/reset-password'
     | '/_authenticated/exercicios'
+    | '/_authenticated/inicio'
     | '/_authenticated/plano'
     | '/_authenticated/treino'
     | '/_authenticated/rotina/$id'
@@ -162,6 +174,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedExerciciosRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/inicio': {
+      id: '/_authenticated/inicio'
+      path: '/inicio'
+      fullPath: '/inicio'
+      preLoaderRoute: typeof AuthenticatedInicioRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/plano': {
       id: '/_authenticated/plano'
       path: '/plano'
@@ -188,6 +207,7 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedExerciciosRoute: typeof AuthenticatedExerciciosRoute
+  AuthenticatedInicioRoute: typeof AuthenticatedInicioRoute
   AuthenticatedPlanoRoute: typeof AuthenticatedPlanoRoute
   AuthenticatedTreinoRoute: typeof AuthenticatedTreinoRoute
   AuthenticatedRotinaIdRoute: typeof AuthenticatedRotinaIdRoute
@@ -195,6 +215,7 @@ interface AuthenticatedRouteRouteChildren {
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedExerciciosRoute: AuthenticatedExerciciosRoute,
+  AuthenticatedInicioRoute: AuthenticatedInicioRoute,
   AuthenticatedPlanoRoute: AuthenticatedPlanoRoute,
   AuthenticatedTreinoRoute: AuthenticatedTreinoRoute,
   AuthenticatedRotinaIdRoute: AuthenticatedRotinaIdRoute,
