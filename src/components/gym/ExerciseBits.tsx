@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Check, Plus, Search, X } from "lucide-react";
 import { BottomSheet } from "./BottomSheet";
 import { PillButton } from "./PillButton";
-import { BODY_PARTS, EQUIPMENT, TARGETS, cap, exercisesQuery, label, type Exercise } from "@/lib/exercises";
+import { BODY_PARTS, EQUIPMENT, TARGETS, cap, exerciseMediaQuery, exercisesQuery, label, type Exercise } from "@/lib/exercises";
 import { cn } from "@/lib/utils";
 
 const BP_SHORT: Record<string, string> = {
@@ -20,7 +20,22 @@ const BP_SHORT: Record<string, string> = {
 };
 
 /** Ícone do exercício: sigla da parte do corpo num quadrado laranja. */
+export function useExerciseGif(id?: string) {
+  const { data } = useQuery(exerciseMediaQuery());
+  return id ? data?.[id] : undefined;
+}
+
 export function ExerciseBadge({ exercise, className }: { exercise?: Exercise; className?: string }) {
+  const gif = useExerciseGif(exercise?.id);
+  if (gif)
+    return (
+      <img
+        src={gif}
+        alt=""
+        loading="lazy"
+        className={cn("h-11 w-11 shrink-0 rounded-xl bg-card object-cover ring-1 ring-border", className)}
+      />
+    );
   return (
     <span
       className={cn(
@@ -216,10 +231,14 @@ export function ExercisePicker({
 }
 
 export function ExerciseDetailSheet({ exercise, onOpenChange }: { exercise: Exercise | null; onOpenChange: (o: boolean) => void }) {
+  const gif = useExerciseGif(exercise?.id);
   return (
     <BottomSheet open={!!exercise} onOpenChange={onOpenChange} title={exercise ? cap(exercise.n) : ""}>
       {exercise && (
         <div className="space-y-5 px-5 pb-10">
+          {gif && (
+            <img src={gif} alt={`Demonstração: ${exercise.n}`} className="mx-auto aspect-square w-full max-w-xs rounded-2xl bg-card object-contain" />
+          )}
           <div className="flex flex-wrap gap-2">
             {[label(BODY_PARTS, exercise.bp), label(TARGETS, exercise.tg), label(EQUIPMENT, exercise.eq)].map((t) => (
               <span key={t} className="rounded-lg bg-secondary px-3 py-1 text-xs font-semibold">

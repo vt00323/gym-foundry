@@ -118,3 +118,16 @@ export const BAR_WEIGHT: Record<string, number> = {
 
 /** Exercícios sem carga externa: registramos só repetições. */
 export const isBodyweight = (e?: Exercise) => e?.eq === "body weight" || e?.eq === "assisted";
+
+/** Mapa id do exercício → URL do GIF animado (gerado a partir da coleção do usuário). */
+export const exerciseMediaQuery = () =>
+  queryOptions({
+    queryKey: ["exercise-media"],
+    queryFn: async (): Promise<Record<string, string>> => {
+      const res = await fetch("/exercise-media.json");
+      if (!res.ok) return {};
+      return res.json();
+    },
+    staleTime: Infinity,
+    gcTime: Infinity,
+  });
