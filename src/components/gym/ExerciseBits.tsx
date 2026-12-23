@@ -27,13 +27,15 @@ export function useExerciseGif(id?: string) {
 
 export function ExerciseBadge({ exercise, className }: { exercise?: Exercise; className?: string }) {
   const gif = useExerciseGif(exercise?.id);
-  if (gif)
+  const [failedUrl, setFailedUrl] = useState<string | null>(null);
+  if (gif && gif !== failedUrl)
     return (
       <img
         src={gif}
         alt=""
         loading="lazy"
-        className={cn("h-11 w-11 shrink-0 rounded-xl bg-card object-cover ring-1 ring-border", className)}
+        onError={() => setFailedUrl(gif)}
+        className={cn("h-11 w-11 shrink-0 rounded-xl bg-media-surface object-contain ring-1 ring-border", className)}
       />
     );
   return (
@@ -232,12 +234,13 @@ export function ExercisePicker({
 
 export function ExerciseDetailSheet({ exercise, onOpenChange }: { exercise: Exercise | null; onOpenChange: (o: boolean) => void }) {
   const gif = useExerciseGif(exercise?.id);
+  const [failedUrl, setFailedUrl] = useState<string | null>(null);
   return (
     <BottomSheet open={!!exercise} onOpenChange={onOpenChange} title={exercise ? cap(exercise.n) : ""}>
       {exercise && (
         <div className="space-y-5 px-5 pb-10">
-          {gif && (
-            <img src={gif} alt={`Demonstração: ${exercise.n}`} className="mx-auto aspect-square w-full max-w-xs rounded-2xl bg-card object-contain" />
+          {gif && gif !== failedUrl && (
+            <img src={gif} onError={() => setFailedUrl(gif)} alt={`Demonstração: ${exercise.n}`} className="mx-auto aspect-square w-full max-w-xs rounded-2xl bg-media-surface object-contain" />
           )}
           <div className="flex flex-wrap gap-2">
             {[label(BODY_PARTS, exercise.bp), label(TARGETS, exercise.tg), label(EQUIPMENT, exercise.eq)].map((t) => (

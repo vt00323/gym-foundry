@@ -45,7 +45,7 @@ export function BottomNav() {
             aria-label={active ? "Continuar treino" : "Começar treino"}
             className="group -mt-7 flex flex-col items-center gap-1 pb-2 text-[11px] font-bold text-primary"
           >
-            <span className="relative flex h-16 w-16 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-glow ring-4 ring-background transition-transform active:scale-95">
+            <span className="relative flex h-16 w-16 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-soft ring-2 ring-background transition-transform active:scale-95">
               <Dumbbell className="h-7 w-7" strokeWidth={2.4} />
               {active && <span className="absolute right-1 top-1 h-3 w-3 animate-pulse rounded-full bg-highlight ring-2 ring-primary" />}
             </span>

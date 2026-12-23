@@ -17,9 +17,9 @@ import type { RoutineExercise } from "@/lib/types";
 export const Route = createFileRoute("/_authenticated/rotina/$id")({
   head: () => ({
     meta: [
-      { title: "Editar rotina | OppsEvo Gym" },
+      { title: "Editar rotina | GYM FOUNDRY" },
       { name: "description", content: "Escolha exercícios, séries, repetições e descanso da rotina." },
-      { property: "og:title", content: "Editar rotina | OppsEvo Gym" },
+      { property: "og:title", content: "Editar rotina | GYM FOUNDRY" },
       { property: "og:description", content: "Escolha exercícios, séries, repetições e descanso da rotina." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

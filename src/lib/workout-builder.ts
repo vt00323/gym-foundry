@@ -21,10 +21,11 @@ export function buildExercise(
   const last = lastSetsFor(history, exerciseId);
   const { weight } = suggestWeight(last?.sets, reps);
   return {
+    id: crypto.randomUUID(),
     exerciseId,
     rest,
     targetReps: reps,
-    sets: Array.from({ length: sets }, () => ({ weight, reps, done: false })),
+    sets: Array.from({ length: sets }, () => ({ id: crypto.randomUUID(), weight, reps, done: false })),
   };
 }
 

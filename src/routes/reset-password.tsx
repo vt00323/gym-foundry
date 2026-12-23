@@ -9,10 +9,10 @@ import { supabase } from "@/integrations/supabase/client";
 export const Route = createFileRoute("/reset-password")({
   head: () => ({
     meta: [
-      { title: "Nova senha | OppsEvo Gym" },
-      { name: "description", content: "Crie uma nova senha para sua conta OppsEvo Gym." },
-      { property: "og:title", content: "Nova senha | OppsEvo Gym" },
-      { property: "og:description", content: "Crie uma nova senha para sua conta OppsEvo Gym." },
+      { title: "Nova senha | GYM FOUNDRY" },
+      { name: "description", content: "Crie uma nova senha para sua conta GYM FOUNDRY." },
+      { property: "og:title", content: "Nova senha | GYM FOUNDRY" },
+      { property: "og:description", content: "Crie uma nova senha para sua conta GYM FOUNDRY." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

@@ -8,6 +8,7 @@ export interface RoutineExercise {
 }
 
 export interface LoggedSet {
+  id?: string;
   weight: number;
   reps: number;
   done: boolean;
@@ -15,6 +16,7 @@ export interface LoggedSet {
 }
 
 export interface LoggedExercise {
+  id?: string;
   exerciseId: string;
   rest: number;
   targetReps: number;

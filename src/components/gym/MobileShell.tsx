@@ -26,8 +26,8 @@ export function PageHeader({ title, subtitle, right, children }: { title: string
     <header className="rounded-b-[28px] bg-gradient-header px-5 pb-6 pt-[calc(env(safe-area-inset-top)+20px)]">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-brand-white">{title}</h1>
-          {subtitle && <p className="mt-0.5 text-sm capitalize text-brand-white/70">{subtitle}</p>}
+          <h1 className="text-2xl font-extrabold tracking-tight text-header-foreground">{title}</h1>
+          {subtitle && <p className="mt-0.5 text-sm capitalize text-header-foreground/70">{subtitle}</p>}
         </div>
         {right}
       </div>

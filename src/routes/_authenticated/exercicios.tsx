@@ -12,9 +12,9 @@ import { exercisesQuery, type Exercise } from "@/lib/exercises";
 export const Route = createFileRoute("/_authenticated/exercicios")({
   head: () => ({
     meta: [
-      { title: "Exercícios | OppsEvo Gym" },
+      { title: "Exercícios | GYM FOUNDRY" },
       { name: "description", content: "Mais de 1.300 exercícios com instruções em português, por músculo e equipamento." },
-      { property: "og:title", content: "Exercícios | OppsEvo Gym" },
+      { property: "og:title", content: "Exercícios | GYM FOUNDRY" },
       { property: "og:description", content: "Mais de 1.300 exercícios com instruções em português." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

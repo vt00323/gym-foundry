@@ -23,9 +23,9 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/_authenticated/treino")({
   head: () => ({
     meta: [
-      { title: "Treino | OppsEvo Gym" },
+      { title: "Treino | GYM FOUNDRY" },
       { name: "description", content: "Treino guiado com cargas da última vez, descanso cronometrado e recordes." },
-      { property: "og:title", content: "Treino | OppsEvo Gym" },
+      { property: "og:title", content: "Treino | GYM FOUNDRY" },
       { property: "og:description", content: "Treino guiado com cargas da última vez, descanso cronometrado e recordes." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -74,7 +74,7 @@ function StartView() {
             <span className="rounded-lg bg-primary-foreground/20 px-3 py-1.5 text-sm font-bold">Começar</span>
           </button>
         ) : (
-          <p className="mt-4 rounded-2xl bg-brand-white/10 p-4 text-sm text-brand-white/80">
+          <p className="mt-4 rounded-2xl bg-header-control p-4 text-sm text-header-foreground/80">
             Hoje é dia de descanso no seu plano. Quer treinar mesmo assim? Escolha abaixo.
           </p>
         )}
@@ -244,7 +244,7 @@ function ActiveView({ workout }: { workout: ActiveWorkout }) {
       <div className="space-y-4 px-4 pt-4">
         {workout.exercises.map((item, i) => (
           <ExerciseCard
-            key={`${item.exerciseId}-${i}`}
+            key={item.id ?? `${item.exerciseId}-${i}`}
             index={i}
             total={workout.exercises.length}
             item={item}
@@ -255,7 +255,7 @@ function ActiveView({ workout }: { workout: ActiveWorkout }) {
             onAddSet={() =>
               patchEx(i, (e) => {
                 const last = e.sets[e.sets.length - 1];
-                return { ...e, sets: [...e.sets, { weight: last?.weight ?? 0, reps: last?.reps ?? e.targetReps, done: false }] };
+                return { ...e, sets: [...e.sets, { id: crypto.randomUUID(), weight: last?.weight ?? 0, reps: last?.reps ?? e.targetReps, done: false }] };
               })
             }
             onRemoveSet={() => patchEx(i, (e) => ({ ...e, sets: e.sets.slice(0, -1) }))}
@@ -332,7 +332,7 @@ function ActiveView({ workout }: { workout: ActiveWorkout }) {
           </PillButton>
           <PillButton
             size="md"
-            className="bg-destructive"
+            className="bg-destructive text-destructive-foreground"
             onClick={() => {
               setActive(null);
               setDiscardOpen(false);
@@ -426,7 +426,7 @@ function ExerciseCard({
       </div>
 
       <div className="mt-4 rounded-2xl bg-background/60 p-2">
-        <div className={cn("grid items-center gap-2 px-1 pb-1 text-[10px] font-bold uppercase tracking-wider text-muted-foreground", bw ? "grid-cols-[28px_1fr_44px]" : "grid-cols-[28px_1fr_1fr_44px]")}>
+        <div className={cn("grid items-center gap-1 px-1 pb-1 text-[10px] font-bold uppercase tracking-wider text-muted-foreground", bw ? "grid-cols-[20px_minmax(0,1fr)_36px]" : "grid-cols-[20px_minmax(0,1fr)_minmax(0,1fr)_36px]")}>
           <span className="text-center">#</span>
           {!bw && <span className="text-center">Peso (kg)</span>}
           <span className="text-center">Reps</span>
@@ -435,14 +435,14 @@ function ExerciseCard({
         <ul className="space-y-1.5">
           {item.sets.map((s, k) => (
             <li
-              key={k}
+              key={s.id ?? k}
               className={cn(
-                "grid items-center gap-2 rounded-xl p-1 transition-colors",
-                bw ? "grid-cols-[28px_1fr_44px]" : "grid-cols-[28px_1fr_1fr_44px]",
+                "grid items-center gap-1 rounded-xl p-1 transition-colors",
+                bw ? "grid-cols-[20px_minmax(0,1fr)_36px]" : "grid-cols-[20px_minmax(0,1fr)_minmax(0,1fr)_36px]",
                 s.done && "bg-primary-soft",
               )}
             >
-              <span className={cn("flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold", s.pr ? "bg-highlight text-brand-black" : "bg-secondary")}>
+              <span className={cn("flex h-6 w-5 items-center justify-center rounded-full text-xs font-bold", s.pr ? "bg-highlight text-brand-black" : "bg-secondary")}>
                 {s.pr ? <Trophy className="h-3.5 w-3.5" /> : k + 1}
               </span>
               {!bw && <Stepper label={`peso da série ${k + 1}`} value={s.weight} step={2.5} max={1000} decimals onChange={(v) => onPatchSet(k, { weight: v })} />}
@@ -453,7 +453,7 @@ function ExerciseCard({
                 aria-label={s.done ? `Desmarcar série ${k + 1}` : `Concluir série ${k + 1}`}
                 aria-pressed={s.done}
                 className={cn(
-                  "flex h-11 w-11 items-center justify-center rounded-full border-2 transition-all active:scale-90",
+                  "flex h-11 w-9 items-center justify-center rounded-xl border-2 transition-all active:scale-90",
                   s.done ? "animate-pop border-primary bg-primary text-primary-foreground" : "border-border text-transparent",
                 )}
               >

@@ -19,9 +19,9 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/_authenticated/progresso")({
   head: () => ({
     meta: [
-      { title: "Progresso | OppsEvo Gym" },
+      { title: "Progresso | GYM FOUNDRY" },
       { name: "description", content: "Recordes, 1RM estimado, volume por músculo e histórico de treinos." },
-      { property: "og:title", content: "Progresso | OppsEvo Gym" },
+      { property: "og:title", content: "Progresso | GYM FOUNDRY" },
       { property: "og:description", content: "Recordes, 1RM estimado, volume por músculo e histórico de treinos." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -43,7 +43,7 @@ function ProgressPage() {
   return (
     <MobileShell withNav>
       <PageHeader title="Progresso" subtitle={`${list.length} treinos registrados`}>
-        <div className="mt-4 grid grid-cols-3 gap-1 rounded-xl bg-brand-white/10 p-1">
+        <div className="mt-4 grid grid-cols-3 gap-1 rounded-xl bg-header-control p-1">
           {(
             [
               ["resumo", "Resumo"],
@@ -57,7 +57,7 @@ function ProgressPage() {
               onClick={() => setTab(k)}
               className={cn(
                 "h-9 rounded-lg text-sm font-bold transition-colors",
-                tab === k ? "bg-primary text-primary-foreground" : "text-brand-white/70",
+                tab === k ? "bg-primary text-primary-foreground" : "text-header-foreground/70",
               )}
             >
               {l}
@@ -236,7 +236,7 @@ function Records({ list, idx }: { list: WorkoutRow[]; idx: ReturnType<typeof toI
           <div className="px-3 pb-10">
             <div className="h-56">
               <ResponsiveContainer width="100%" height="100%">
-                <LineChart data={open.points} margin={{ top: 10, right: 16, bottom: 0, left: -12 }}>
+                <LineChart data={open.points} margin={{ top: 10, right: 16, bottom: 0, left: 0 }}>
                   <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" vertical={false} />
                   <XAxis
                     dataKey="d"
@@ -311,7 +311,7 @@ function History({ list, idx }: { list: WorkoutRow[]; idx: ReturnType<typeof toI
               </PillButton>
               <PillButton
                 size="md"
-                className="bg-destructive"
+                className="bg-destructive text-destructive-foreground"
                 loading={del.isPending}
                 onClick={async () => {
                   await del.mutateAsync(open.id);

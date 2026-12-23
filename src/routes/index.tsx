@@ -10,9 +10,9 @@ import chalkImg from "@/assets/landing-chalk.jpg";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "OppsEvo Gym — Seu treino, sua evolução" },
+      { title: "GYM FOUNDRY — Seu treino, sua evolução" },
       { name: "description", content: "App de academia: planeje a semana, treine guiado com cronômetro de descanso e acompanhe seus recordes." },
-      { property: "og:title", content: "OppsEvo Gym — Seu treino, sua evolução" },
+      { property: "og:title", content: "GYM FOUNDRY — Seu treino, sua evolução" },
       { property: "og:description", content: "Planeje a semana, treine guiado com cronômetro de descanso e acompanhe seus recordes." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -205,7 +205,7 @@ function Landing() {
           <ArrowUpRight className="mb-3 h-12 w-12 shrink-0 transition-transform duration-500 group-hover:-translate-y-2 group-hover:translate-x-2 md:h-24 md:w-24" />
         </Link>
         <footer className="mt-10 flex flex-col justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-brand-white/40 md:flex-row">
-          <span>OppsEvo Gym</span>
+          <span>GYM FOUNDRY</span>
           <span>Inspirado no openGym · catálogo de exercícios ExerciseDB/openGym</span>
         </footer>
       </section>

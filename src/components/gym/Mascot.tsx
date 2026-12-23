@@ -8,8 +8,8 @@ interface MascotProps {
   glow?: boolean;
 }
 
-/** Mascote OppsEvo: atleta com halter, laranja e preto. WebP com PNG de reserva. */
-export function Mascot({ className, priority = false, alt = "Mascote OppsEvo levantando um halter", glow = false }: MascotProps) {
+/** Mascote GYM FOUNDRY: atleta com halter, laranja e preto. WebP com PNG de reserva. */
+export function Mascot({ className, priority = false, alt = "Mascote GYM FOUNDRY levantando um halter", glow = false }: MascotProps) {
   const img = (
     <picture className="contents">
       <source srcSet="/brand/mascot-athlete.webp" type="image/webp" />

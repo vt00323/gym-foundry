@@ -45,3 +45,14 @@ describe("weekStreak", () => {
     expect(weekStreak(dates, now)).toBe(1);
   });
 });
+
+it("keeps a streak alive during a daylight-saving transition with an empty current week", () => {
+  const previousTZ = process.env.TZ;
+  process.env.TZ = "America/New_York";
+  try {
+    expect(weekStreak([new Date(2026, 2, 4)], new Date(2026, 2, 9))).toBe(1);
+  } finally {
+    if (previousTZ === undefined) delete process.env.TZ;
+    else process.env.TZ = previousTZ;
+  }
+});

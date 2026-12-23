@@ -18,10 +18,10 @@ export const Route = createFileRoute("/auth")({
     typeof s.redirect === "string" ? { redirect: s.redirect } : {},
   head: () => ({
     meta: [
-      { title: "Entrar | OppsEvo Gym" },
-      { name: "description", content: "Entre ou crie sua conta no OppsEvo Gym para salvar seus treinos." },
-      { property: "og:title", content: "Entrar | OppsEvo Gym" },
-      { property: "og:description", content: "Entre ou crie sua conta no OppsEvo Gym para salvar seus treinos." },
+      { title: "Entrar | GYM FOUNDRY" },
+      { name: "description", content: "Entre ou crie sua conta no GYM FOUNDRY para salvar seus treinos." },
+      { property: "og:title", content: "Entrar | GYM FOUNDRY" },
+      { property: "og:description", content: "Entre ou crie sua conta no GYM FOUNDRY para salvar seus treinos." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -122,11 +122,11 @@ function AuthPage() {
       <div className="mx-auto min-h-screen w-full max-w-md bg-card">
         <header className="relative overflow-hidden rounded-b-[32px] bg-gradient-header px-6 pb-6 pt-[calc(env(safe-area-inset-top)+20px)]">
           <div className="flex items-center justify-between">
-            <Logo theme="dark" className="h-9" />
+            <Logo className="h-9" />
             <ThemeToggle />
           </div>
           <Mascot priority glow alt="" className="mx-auto mt-3 w-24 animate-float" />
-          <p className="mt-2 text-center text-sm font-medium text-brand-white/80">Seu treino, sua evolução</p>
+          <p className="mt-2 text-center text-sm font-medium text-header-foreground/80">Seu treino, sua evolução</p>
         </header>
 
         {sentTo ? (

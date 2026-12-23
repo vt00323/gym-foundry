@@ -126,14 +126,14 @@ export function useSaveRoutine(uid: string) {
       if (r.id) {
         const { error } = await supabase
           .from("routines")
-          .update({ name: r.name, exercises: r.exercises as unknown as Json })
+          .update({ name: r.name, exercises: r.exercises as unknown as Json[] })
           .eq("id", r.id);
         fail(error);
         return r.id;
       }
       const { data, error } = await supabase
         .from("routines")
-        .insert({ user_id: uid, name: r.name, exercises: r.exercises as unknown as Json, position: r.position ?? 0 })
+        .insert({ user_id: uid, name: r.name, exercises: r.exercises as unknown as Json[], position: r.position ?? 0 })
         .select("id")
         .single();
       fail(error);
@@ -192,7 +192,7 @@ export function useLoadStarter(uid: string) {
             user_id: uid,
             name,
             position: i,
-            exercises: toRoutineExercises(list, rest) as unknown as Json,
+            exercises: toRoutineExercises(list, rest) as unknown as Json[],
           })),
         )
         .select("id, position");
@@ -224,7 +224,7 @@ export function useSaveWorkout(uid: string) {
         name: w.name,
         started_at: w.started_at,
         duration_sec: w.duration_sec,
-        exercises: w.exercises as unknown as Json,
+        exercises: w.exercises as unknown as Json[],
         total_volume: w.total_volume,
         total_sets: w.total_sets,
         notes: w.notes,

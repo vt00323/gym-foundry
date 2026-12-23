@@ -61,7 +61,7 @@ export function weekStart(d: Date): Date {
 export function weekStreak(dates: Date[], now = new Date()): number {
   const weeks = new Set(dates.map((d) => weekStart(d).getTime()));
   let cursor = weekStart(now);
-  if (!weeks.has(cursor.getTime())) cursor = new Date(cursor.getTime() - 7 * 86400000);
+  if (!weeks.has(cursor.getTime())) cursor = new Date(cursor.getFullYear(), cursor.getMonth(), cursor.getDate() - 7);
   let streak = 0;
   while (weeks.has(cursor.getTime())) {
     streak++;

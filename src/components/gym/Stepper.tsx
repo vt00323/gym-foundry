@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Minus, Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -23,34 +24,47 @@ export function Stepper({
   className?: string;
   decimals?: boolean;
 }) {
+  const [draft, setDraft] = useState<string | null>(null);
   const clamp = (v: number) => Math.min(max, Math.max(min, Math.round(v * 100) / 100));
   return (
-    <div className={cn("flex h-11 items-center rounded-xl bg-secondary", className)}>
+    <div className={cn("@container flex h-11 min-w-0 items-center rounded-xl bg-secondary", className)}>
       <button
         type="button"
         aria-label={`Diminuir ${label}`}
         onClick={() => onChange(clamp(value - step))}
-        className="flex h-full w-9 shrink-0 items-center justify-center text-muted-foreground active:text-primary"
+        className="hidden h-full w-6 shrink-0 @min-[90px]:flex items-center justify-center text-muted-foreground active:text-primary"
       >
         <Minus className="h-4 w-4" />
       </button>
       <input
         inputMode={decimals ? "decimal" : "numeric"}
         aria-label={label}
-        value={Number.isFinite(value) ? String(value).replace(".", ",") : ""}
+        value={draft ?? (Number.isFinite(value) ? String(value).replace(".", ",") : "")}
         onChange={(e) => {
-          const n = Number(e.target.value.replace(",", "."));
-          if (!Number.isNaN(n)) onChange(clamp(n));
+          const text = e.target.value;
+          if (!/^\d*([.,]\d*)?$/.test(text)) return;
+          setDraft(text);
+          if (text !== "" && !/[.,]$/.test(text)) {
+            const n = Number(text.replace(",", "."));
+            if (Number.isFinite(n)) onChange(clamp(n));
+          }
         }}
-        onFocus={(e) => e.target.select()}
-        className="tabular w-full min-w-0 bg-transparent text-center text-[15px] font-bold text-foreground outline-none"
+        onFocus={(e) => { setDraft(e.target.value); e.target.select(); }}
+        onBlur={() => {
+          if (draft !== null) {
+            const n = Number(draft.replace(",", "."));
+            if (Number.isFinite(n)) onChange(clamp(n));
+          }
+          setDraft(null);
+        }}
+        className="tabular w-full min-w-0 bg-transparent text-center text-sm font-bold text-foreground outline-none"
       />
       {suffix && <span className="-ml-1 pr-1 text-[10px] font-semibold text-muted-foreground">{suffix}</span>}
       <button
         type="button"
         aria-label={`Aumentar ${label}`}
         onClick={() => onChange(clamp(value + step))}
-        className="flex h-full w-9 shrink-0 items-center justify-center text-muted-foreground active:text-primary"
+        className="hidden h-full w-6 shrink-0 @min-[90px]:flex items-center justify-center text-muted-foreground active:text-primary"
       >
         <Plus className="h-4 w-4" />
       </button>

@@ -26,14 +26,14 @@ interface LogoProps {
 export function Logo({ variant = "horizontal", theme, className }: LogoProps) {
   const ink = theme === "dark" ? "text-brand-white" : theme === "light" ? "text-brand-black" : "text-foreground";
   return (
-    <span role="img" aria-label="OppsEvo Gym" className={cn("inline-flex h-8 items-center gap-2", className)}>
+    <span role="img" aria-label="GYM FOUNDRY" className={cn("inline-flex h-8 items-center gap-2", className)}>
       <LogoSymbol />
       {variant === "horizontal" && (
         <span className="flex flex-col leading-none">
           <span className={cn("text-[1.35em] font-extrabold tracking-tight", ink)}>
-            Opps<span className="text-primary">Evo</span>
+            GYM
           </span>
-          <span className="mt-0.5 text-[0.55em] font-bold tracking-[0.35em] text-highlight">GYM</span>
+          <span className="mt-0.5 text-[0.55em] font-bold tracking-[0.35em] text-highlight">FOUNDRY</span>
         </span>
       )}
     </span>

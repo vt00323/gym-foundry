@@ -14,7 +14,7 @@ import { Toaster } from "sonner";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { supabase } from "@/integrations/supabase/client";
-import { THEME_INIT_SCRIPT } from "@/hooks/use-theme";
+import { THEME_INIT_SCRIPT, useTheme } from "@/hooks/use-theme";
 
 function NotFoundComponent() {
   return (
@@ -76,11 +76,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
       { name: "theme-color", content: "#0F0F0F" },
-      { name: "application-name", content: "OppsEvo Gym" },
-      { name: "apple-mobile-web-app-title", content: "OppsEvo Gym" },
-      { title: "OppsEvo Gym — Seu treino, sua evolução" },
+      { name: "application-name", content: "GYM FOUNDRY" },
+      { name: "apple-mobile-web-app-title", content: "GYM FOUNDRY" },
+      { title: "GYM FOUNDRY — Seu treino, sua evolução" },
       { name: "description", content: "Planeje a semana, treine guiado, registre cada série e acompanhe sua evolução." },
-      { property: "og:site_name", content: "OppsEvo Gym" },
+      { property: "og:site_name", content: "GYM FOUNDRY" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -118,6 +118,7 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const { theme } = useTheme();
   const router = useRouter();
 
   useEffect(() => {
@@ -132,7 +133,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <Outlet />
-      <Toaster position="top-center" richColors closeButton theme="dark" />
+      <Toaster position="top-center" richColors closeButton theme={theme} />
     </QueryClientProvider>
   );
 }

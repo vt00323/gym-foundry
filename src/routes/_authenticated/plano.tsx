@@ -23,9 +23,9 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/_authenticated/plano")({
   head: () => ({
     meta: [
-      { title: "Plano semanal | OppsEvo Gym" },
+      { title: "Plano semanal | GYM FOUNDRY" },
       { name: "description", content: "Monte sua semana de treinos e suas rotinas." },
-      { property: "og:title", content: "Plano semanal | OppsEvo Gym" },
+      { property: "og:title", content: "Plano semanal | GYM FOUNDRY" },
       { property: "og:description", content: "Monte sua semana de treinos e suas rotinas." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -74,7 +74,7 @@ function PlanPage() {
           <button
             type="button"
             onClick={() => setStartersOpen(true)}
-            className="flex h-10 items-center gap-1.5 rounded-xl bg-brand-white/10 px-3 text-xs font-bold text-brand-white"
+            className="flex h-10 items-center gap-1.5 rounded-xl bg-header-control px-3 text-xs font-bold text-header-foreground"
           >
             <Sparkles className="h-4 w-4 text-highlight" /> Planos prontos
           </button>
@@ -238,7 +238,7 @@ function PlanPage() {
           </PillButton>
           <PillButton
             size="md"
-            className="bg-destructive"
+            className="bg-destructive text-destructive-foreground"
             loading={delRoutine.isPending}
             onClick={async () => {
               await delRoutine.mutateAsync(toDelete!);

@@ -20,6 +20,13 @@ function read(): ActiveWorkout | null {
   try {
     const raw = localStorage.getItem(KEY);
     cache = raw ? (JSON.parse(raw) as ActiveWorkout) : null;
+    if (cache) cache = {
+      ...cache,
+      exercises: cache.exercises.map((e) => ({
+        ...e, id: e.id ?? crypto.randomUUID(),
+        sets: e.sets.map((s) => ({ ...s, id: s.id ?? crypto.randomUUID() })),
+      })),
+    };
   } catch {
     cache = null;
   }

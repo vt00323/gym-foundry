@@ -20,9 +20,9 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/_authenticated/inicio")({
   head: () => ({
     meta: [
-      { title: "Início | OppsEvo Gym" },
+      { title: "Início | GYM FOUNDRY" },
       { name: "description", content: "Seu treino de hoje, sua semana, seu peso e sua sequência." },
-      { property: "og:title", content: "Início | OppsEvo Gym" },
+      { property: "og:title", content: "Início | GYM FOUNDRY" },
       { property: "og:description", content: "Seu treino de hoje, sua semana, seu peso e sua sequência." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -83,16 +83,16 @@ function HomePage() {
     <MobileShell withNav>
       <header className="rounded-b-[32px] bg-gradient-header px-5 pb-6 pt-[calc(env(safe-area-inset-top)+18px)]">
         <div className="flex items-center justify-between">
-          <Logo theme="dark" className="h-8" />
+          <Logo className="h-8" />
           <div className="flex gap-2">
             <ThemeToggle />
-            <Link to="/perfil" aria-label="Perfil" className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-white/10 text-brand-white">
+            <Link to="/perfil" aria-label="Perfil" className="flex h-10 w-10 items-center justify-center rounded-xl bg-header-control text-header-foreground">
               <User className="h-5 w-5" />
             </Link>
           </div>
         </div>
-        <h1 className="mt-5 text-2xl font-extrabold text-brand-white">{firstName ? `Olá, ${firstName}!` : "Olá!"}</h1>
-        <p className="text-sm capitalize text-brand-white/70">
+        <h1 className="mt-5 text-2xl font-extrabold text-header-foreground">{firstName ? `Olá, ${firstName}!` : "Olá!"}</h1>
+        <p className="text-sm capitalize text-header-foreground/70">
           {now.toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" })}
         </p>
 
@@ -103,11 +103,11 @@ function HomePage() {
             const plannedDay = byDay.has(d.getDay());
             return (
               <li key={d.toISOString()} className="flex flex-col items-center gap-1.5">
-                <span className="text-[10px] font-bold text-brand-white/50">{WEEKDAYS_SHORT[d.getDay()]}</span>
+                <span className="text-[10px] font-bold text-header-foreground/50">{WEEKDAYS_SHORT[d.getDay()]}</span>
                 <span
                   className={cn(
                     "tabular flex h-10 w-10 items-center justify-center rounded-full text-base font-bold",
-                    isToday ? "bg-primary text-primary-foreground shadow-glow" : "text-brand-white",
+                    isToday ? "bg-primary text-primary-foreground shadow-glow" : "text-header-foreground",
                   )}
                 >
                   {d.getDate()}
@@ -162,9 +162,9 @@ function HomePage() {
               type="button"
               onClick={startToday}
               disabled={!workouts.data}
-              className="rounded-xl bg-primary-soft px-4 py-2 text-sm font-bold text-primary-deep active:scale-95"
+              className="rounded-xl bg-primary px-4 py-2 text-sm font-bold text-primary-foreground active:scale-95 disabled:opacity-50"
             >
-              {doneToday ? "De novo" : "Começar"}
+              {!workouts.data ? "Carregando…" : doneToday ? "De novo" : "Começar"}
             </button>
           </section>
         ) : (
@@ -208,7 +208,7 @@ function HomePage() {
         <Link to="/progresso" className="flex items-center gap-4 rounded-3xl bg-card p-5">
           <Flame className={cn("h-9 w-9", streak > 0 ? "text-primary" : "text-muted-foreground")} />
           <span className="flex-1">
-            <span className="block text-2xl font-extrabold">
+            <span className="block text-xl font-extrabold leading-snug">
               {streak} {streak === 1 ? "semana" : "semanas"} seguidas
             </span>
             <span className="block text-sm text-muted-foreground">

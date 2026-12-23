@@ -17,9 +17,9 @@ import { profileQuery, useSaveProfile } from "@/lib/queries";
 export const Route = createFileRoute("/_authenticated/perfil")({
   head: () => ({
     meta: [
-      { title: "Perfil | OppsEvo Gym" },
+      { title: "Perfil | GYM FOUNDRY" },
       { name: "description", content: "Seu nome, meta de peso, descanso padrão e tema." },
-      { property: "og:title", content: "Perfil | OppsEvo Gym" },
+      { property: "og:title", content: "Perfil | GYM FOUNDRY" },
       { property: "og:description", content: "Seu nome, meta de peso, descanso padrão e tema." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -67,15 +67,15 @@ function ProfilePage() {
           type="button"
           onClick={() => navigate({ to: "/inicio" })}
           aria-label="Voltar"
-          className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-white/10 text-brand-white"
+          className="flex h-10 w-10 items-center justify-center rounded-xl bg-header-control text-header-foreground"
         >
           <ArrowLeft className="h-5 w-5" />
         </button>
         <div className="mt-2 flex items-end gap-4">
           <Mascot glow alt="" className="w-16" />
           <div className="min-w-0 pb-2">
-            <h1 className="truncate text-2xl font-extrabold text-brand-white">{profile.data?.display_name || "Atleta"}</h1>
-            <p className="truncate text-sm text-brand-white/70">{user.email}</p>
+            <h1 className="truncate text-2xl font-extrabold text-header-foreground">{profile.data?.display_name || "Atleta"}</h1>
+            <p className="truncate text-sm text-header-foreground/70">{user.email}</p>
           </div>
         </div>
       </header>

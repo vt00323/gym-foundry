@@ -5,7 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * OppsEvo Gym design system — laranja e preto (mesmo DNA visual do FoodUp).
+ * GYM FOUNDRY design system — laranja e preto (mesmo DNA visual do FoodUp).
  * Escuro é o padrão (classe .dark no <html>); :root guarda o modo claro.
  * Nenhuma cor solta nos componentes: tudo passa por estes tokens.
  */
@@ -36,6 +36,9 @@
   --color-success-foreground: var(--success-foreground);
   --color-success-soft: var(--success-soft);
   --color-header: var(--header);
+  --color-header-foreground: var(--header-foreground);
+  --color-header-control: var(--header-control);
+  --color-media-surface: var(--brand-white);
   --color-brand-white: var(--brand-white);
   --color-brand-black: var(--brand-black);
   --color-secondary: var(--secondary);
@@ -78,21 +81,23 @@
   --brand-white: #ffffff;
   --brand-green: #50a773;
 
-  --background: #ffffff;
+  --background: #f2f3f5;
   --foreground: #0f0f0f;
-  --card: #f7f7f7;
+  --card: #ffffff;
   --card-foreground: #0f0f0f;
   --popover: #ffffff;
   --popover-foreground: #0f0f0f;
   --primary: var(--brand-orange);
-  --primary-foreground: var(--brand-white);
+  --primary-foreground: var(--brand-black);
   --primary-deep: #d9520f;
-  --primary-soft: color-mix(in oklab, var(--brand-orange) 12%, #ffffff);
+  --primary-soft: #ffede4;
   --highlight: var(--brand-yellow);
   --success: var(--brand-green);
   --success-foreground: var(--brand-white);
   --success-soft: color-mix(in oklab, var(--brand-green) 14%, #ffffff);
   --header: var(--brand-black);
+  --header-foreground: #151619;
+  --header-control: #e2e4e8;
   --secondary: #efefef;
   --secondary-foreground: #0f0f0f;
   --muted: #efefef;
@@ -101,12 +106,12 @@
   --accent-foreground: #0f0f0f;
   --destructive: #e5484d;
   --destructive-foreground: var(--brand-white);
-  --border: #e6e6e6;
+  --border: #d4d6db;
   --input: #efefef;
   --ring: var(--brand-orange);
   --gradient-header:
     radial-gradient(120% 90% at 100% 0%, color-mix(in oklab, var(--brand-orange) 30%, transparent), transparent 60%),
-    var(--header);
+    var(--card);
   --shadow-soft-value: 0 6px 24px -12px rgb(15 15 15 / 0.18);
   --shadow-float-value: 0 -8px 32px -14px rgb(15 15 15 / 0.22);
   --shadow-glow-value: 0 10px 30px -6px color-mix(in oklab, var(--brand-orange) 60%, transparent);
@@ -134,11 +139,14 @@
   --popover: #1a1a1a;
   --popover-foreground: #ffffff;
   --primary: var(--brand-orange);
-  --primary-foreground: var(--brand-white);
+  --primary-foreground: var(--brand-black);
   --primary-deep: var(--brand-orange);
-  --primary-soft: color-mix(in oklab, var(--brand-orange) 16%, #1a1a1a);
+  --primary-soft: #3e251b;
   --success-soft: color-mix(in oklab, var(--brand-green) 18%, #1a1a1a);
   --header: #1a1a1a;
+  --header-foreground: #ffffff;
+  --header-control: #303034;
+  --gradient-header: radial-gradient(120% 90% at 100% 0%, color-mix(in oklab, var(--brand-orange) 18%, transparent), transparent 60%), var(--header);
   --secondary: #2a2a2a;
   --secondary-foreground: #ffffff;
   --muted: #222222;
@@ -283,4 +291,8 @@ iframe[src*="lovable"] {
   padding: 0 !important;
   border: none !important;
   outline: none !important;
+}
+
+@layer base {
+  button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
 }
