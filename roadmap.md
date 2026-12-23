@@ -1,5 +1,6 @@
-# Alterações atuais
-- [x] Renomear a marca para GYM FOUNDRY, preservando dados locais.
-- [x] Ajustar contraste, temas, controles de treino, gráficos e GIFs.
-- [x] Corrigir digitação decimal e sequência semanal; adicionar testes.
-- [x] Validar em desktop e celular e concluir revisão.
+# Gestão da academia
+- [ ] Criar papéis, vínculos professor/aluno e acesso seguro.
+- [ ] Criar painel administrativo com indicadores e gestão de contas.
+- [ ] Criar área do professor com ficha semanal e acompanhamento.
+- [ ] Testar permissões, telas desktop/celular e treinos existentes.
+- [ ] Ativar primeiro administrador após confirmação do e-mail.
