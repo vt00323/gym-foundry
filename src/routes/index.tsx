@@ -72,10 +72,10 @@ function Landing() {
           <p className="mb-6 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.25em] text-brand-white/70">
             <span className="h-px w-10 bg-primary" /> Diário de treino · pt-BR
           </p>
-          <h1 className="font-display text-[clamp(4.2rem,17vw,15rem)] font-black uppercase leading-[0.82] tracking-[-0.01em]">
-            <span className="line-mask"><span>Treine.</span></span>
-            <span className="line-mask md:pl-[12vw]"><span style={{ animationDelay: "120ms" }}>Registre.</span></span>
-            <span className="line-mask"><span className="text-primary" style={{ animationDelay: "240ms" }}>Evolua.</span></span>
+          <h1 className="font-display text-[clamp(4.2rem,12.8vw,11rem)] font-black uppercase leading-[0.82] tracking-[-0.01em]">
+            <span className="line-mask block whitespace-nowrap"><span>Treine.</span></span>
+            <span className="line-mask block whitespace-nowrap md:pl-[8vw]"><span style={{ animationDelay: "120ms" }}>Registre.</span></span>
+            <span className="line-mask block whitespace-nowrap"><span className="text-primary" style={{ animationDelay: "240ms" }}>Evolua.</span></span>
           </h1>
           <div className="reveal mt-8 grid gap-6 md:mt-12 md:grid-cols-[1fr_auto] md:items-end" style={{ ["--d" as string]: "500ms" }}>
             <p className="max-w-sm text-base leading-relaxed text-brand-white/75 md:text-lg">
