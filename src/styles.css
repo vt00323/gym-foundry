@@ -73,7 +73,7 @@
 
 /* Modo claro */
 :root {
-  --radius: 0.5rem;
+  --radius: 0.75rem;
 
   --brand-orange: #ff6b24;
   --brand-yellow: #ffba3d;

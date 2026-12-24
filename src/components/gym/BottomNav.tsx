@@ -18,8 +18,8 @@ function Item({ to, label, icon: Icon }: { to: string; label: string; icon: type
         to={to}
         className="group relative flex flex-col items-center gap-1 py-2.5 text-[11px] font-medium text-muted-foreground transition-colors data-[status=active]:text-primary"
       >
-        <span className="absolute top-0 h-0.5 w-8 rounded-full bg-primary opacity-0 transition-opacity group-data-[status=active]:opacity-100" />
-        <span className="relative flex h-9 w-12 items-center justify-center rounded-full transition-colors group-data-[status=active]:bg-primary-soft">
+        <span className="absolute top-0 h-0.5 w-8 rounded-2xl bg-primary opacity-0 transition-opacity group-data-[status=active]:opacity-100" />
+        <span className="relative flex h-9 w-12 items-center justify-center rounded-2xl transition-colors group-data-[status=active]:bg-primary-soft">
           <Icon className="h-5 w-5" strokeWidth={2} />
         </span>
         {label}
@@ -45,9 +45,9 @@ export function BottomNav() {
             aria-label={active ? "Continuar treino" : "Começar treino"}
             className="group -mt-7 flex flex-col items-center gap-1 pb-2 text-[11px] font-bold text-primary"
           >
-            <span className="relative flex h-16 w-16 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-soft ring-2 ring-background transition-transform active:scale-95">
+            <span className="relative flex h-16 w-16 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-soft ring-2 ring-background transition-transform active:scale-95">
               <Dumbbell className="h-7 w-7" strokeWidth={2.4} />
-              {active && <span className="absolute right-1 top-1 h-3 w-3 animate-pulse rounded-full bg-highlight ring-2 ring-primary" />}
+              {active && <span className="absolute right-1 top-1 h-3 w-3 animate-pulse rounded-2xl bg-highlight ring-2 ring-primary" />}
             </span>
             {active ? "Treinando" : "Treinar"}
           </Link>

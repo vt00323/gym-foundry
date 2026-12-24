@@ -15,7 +15,7 @@ export const PillButton = forwardRef<HTMLButtonElement, PillButtonProps>(
       ref={ref}
       disabled={disabled || loading}
       className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-all active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60",
+        "inline-flex items-center justify-center gap-2 rounded-lg font-semibold tracking-tight transition-all duration-150 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-60",
         size === "lg" && "h-13 px-6 text-[15px]",
         size === "md" && "h-11 px-5 text-sm",
         size === "sm" && "h-8 px-3.5 text-xs",

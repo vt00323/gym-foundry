@@ -20,11 +20,11 @@ export function BottomSheet({ open, onOpenChange, title, description, children, 
         <Drawer.Overlay className="fixed inset-0 z-50 bg-brand-black/50 backdrop-blur-[2px]" />
         <Drawer.Content
           className={cn(
-            "fixed inset-x-0 bottom-0 z-50 mx-auto flex max-h-[92vh] w-full max-w-md flex-col rounded-t-[28px] bg-card outline-none",
+            "fixed inset-x-0 bottom-0 z-50 mx-auto flex max-h-[92vh] w-full max-w-md flex-col rounded-t-2xl border border-border bg-card outline-none sm:max-w-xl min-[900px]:bottom-auto min-[900px]:top-1/2 min-[900px]:max-h-[min(82vh,760px)] min-[900px]:max-w-2xl min-[900px]:-translate-y-1/2 min-[900px]:rounded-2xl",
             className,
           )}
         >
-          <div className="mx-auto mt-3 h-1.5 w-12 shrink-0 rounded-full bg-border" />
+          <div className="mx-auto mt-3 h-1 w-10 shrink-0 rounded-full bg-border min-[900px]:hidden" />
           <div className="px-5 pb-2 pt-4">
             <Drawer.Title className="text-lg font-bold text-foreground">{title}</Drawer.Title>
             <Drawer.Description className={cn("mt-0.5 text-sm text-muted-foreground", !description && "sr-only")}>

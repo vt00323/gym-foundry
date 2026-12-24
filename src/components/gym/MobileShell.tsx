@@ -83,7 +83,7 @@ export function MobileShell({ children, withNav = false, className }: MobileShel
     <div className="min-h-screen bg-muted/60">
       <div
         className={cn(
-          "relative mx-auto min-h-screen w-full max-w-md bg-background shadow-soft min-[900px]:flex min-[900px]:max-w-none min-[900px]:shadow-none",
+          "relative mx-auto min-h-screen w-full bg-background min-[900px]:flex min-[900px]:max-w-none",
           withNav && "pb-28 min-[900px]:pb-0",
           className,
         )}
