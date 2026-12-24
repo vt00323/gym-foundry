@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
-import { CalendarDays, ChevronRight, Flame, Moon, Play, Sparkles, User, Zap } from "lucide-react";
+import { CalendarDays, ChevronRight, Flame, MessageCircle, Moon, Play, ShieldCheck, Sparkles, User, Users, Zap } from "lucide-react";
 import { Logo } from "@/components/gym/Logo";
 import { Mascot } from "@/components/gym/Mascot";
 import { MobileShell } from "@/components/gym/MobileShell";
@@ -15,6 +15,7 @@ import { bodyWeightsQuery, planQuery, profileQuery, routinesQuery, useLogWeight,
 import { WEEKDAYS, WEEKDAYS_SHORT } from "@/lib/starter";
 import { dayKey, weekStart, weekStreak } from "@/lib/stats";
 import { buildWorkout } from "@/lib/workout-builder";
+import { myRoleQuery } from "@/lib/roles";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/inicio")({
@@ -41,6 +42,7 @@ function HomePage() {
   const workouts = useQuery(workoutsQuery(user.id));
   const weights = useQuery(bodyWeightsQuery(user.id));
   const logWeight = useLogWeight(user.id);
+  const role = useQuery(myRoleQuery(user.id)).data;
 
   const now = new Date();
   const todayIdx = now.getDay();
@@ -203,6 +205,30 @@ function HomePage() {
             saving={logWeight.isPending}
             onLog={(weight, date) => logWeight.mutateAsync({ weight, date })}
           />
+        )}
+
+        <Link to="/instrutor" className="flex items-center gap-3 rounded-3xl bg-card p-4">
+          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary-soft text-primary">
+            <MessageCircle className="h-6 w-6" />
+          </span>
+          <span className="flex-1">
+            <span className="block font-bold">Falar com o instrutor</span>
+            <span className="block text-xs text-muted-foreground">Dúvidas, ajuste de ficha ou dor</span>
+          </span>
+          <ChevronRight className="h-5 w-5 text-muted-foreground" />
+        </Link>
+
+        {(role === "professor" || role === "admin") && (
+          <div className="flex flex-wrap gap-2">
+            <Link to="/professor" className="flex items-center gap-1.5 rounded-full bg-secondary px-3.5 py-2 text-xs font-semibold text-secondary-foreground">
+              <Users className="h-3.5 w-3.5" /> Área do Professor
+            </Link>
+            {role === "admin" && (
+              <Link to="/admin" className="flex items-center gap-1.5 rounded-full bg-secondary px-3.5 py-2 text-xs font-semibold text-secondary-foreground">
+                <ShieldCheck className="h-3.5 w-3.5" /> Painel Admin
+              </Link>
+            )}
+          </div>
         )}
 
         <Link to="/progresso" className="flex items-center gap-4 rounded-3xl bg-card p-5">
