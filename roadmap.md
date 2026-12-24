@@ -1,6 +1,5 @@
-# Gestão da academia
-- [ ] Criar papéis, vínculos professor/aluno e acesso seguro.
-- [ ] Criar painel administrativo com indicadores e gestão de contas.
-- [ ] Criar área do professor com ficha semanal e acompanhamento.
-- [ ] Testar permissões, telas desktop/celular e treinos existentes.
-- [ ] Ativar primeiro administrador após confirmação do e-mail.
+# Refinamento da gestão
+- [ ] Unificar Admin e Professor com navegação e visual próprios para gestão.
+- [ ] Destacar pendências, abrir alunos pelo Admin e confirmar mudanças de papel.
+- [ ] Melhorar fichas, chamados e detalhes de evolução, preservando dados reais.
+- [ ] Conferir desktop, celular, temas e testes.
