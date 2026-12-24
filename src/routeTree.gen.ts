@@ -16,8 +16,10 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedExerciciosRouteImport } from './routes/_authenticated/exercicios'
 import { Route as AuthenticatedInicioRouteImport } from './routes/_authenticated/inicio'
+import { Route as AuthenticatedInstrutorRouteImport } from './routes/_authenticated/instrutor'
 import { Route as AuthenticatedPerfilRouteImport } from './routes/_authenticated/perfil'
 import { Route as AuthenticatedPlanoRouteImport } from './routes/_authenticated/plano'
+import { Route as AuthenticatedProfessorRouteImport } from './routes/_authenticated/professor'
 import { Route as AuthenticatedProgressoRouteImport } from './routes/_authenticated/progresso'
 import { Route as AuthenticatedTreinoRouteImport } from './routes/_authenticated/treino'
 import { Route as AuthenticatedRotinaIdRouteImport } from './routes/_authenticated/rotina.$id'
@@ -56,6 +58,11 @@ const AuthenticatedInicioRoute = AuthenticatedInicioRouteImport.update({
   path: '/inicio',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedInstrutorRoute = AuthenticatedInstrutorRouteImport.update({
+  id: '/instrutor',
+  path: '/instrutor',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedPerfilRoute = AuthenticatedPerfilRouteImport.update({
   id: '/perfil',
   path: '/perfil',
@@ -64,6 +71,11 @@ const AuthenticatedPerfilRoute = AuthenticatedPerfilRouteImport.update({
 const AuthenticatedPlanoRoute = AuthenticatedPlanoRouteImport.update({
   id: '/plano',
   path: '/plano',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedProfessorRoute = AuthenticatedProfessorRouteImport.update({
+  id: '/professor',
+  path: '/professor',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedProgressoRoute = AuthenticatedProgressoRouteImport.update({
@@ -89,8 +101,10 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AuthenticatedAdminRoute
   '/exercicios': typeof AuthenticatedExerciciosRoute
   '/inicio': typeof AuthenticatedInicioRoute
+  '/instrutor': typeof AuthenticatedInstrutorRoute
   '/perfil': typeof AuthenticatedPerfilRoute
   '/plano': typeof AuthenticatedPlanoRoute
+  '/professor': typeof AuthenticatedProfessorRoute
   '/progresso': typeof AuthenticatedProgressoRoute
   '/treino': typeof AuthenticatedTreinoRoute
   '/rotina/$id': typeof AuthenticatedRotinaIdRoute
@@ -102,8 +116,10 @@ export interface FileRoutesByTo {
   '/admin': typeof AuthenticatedAdminRoute
   '/exercicios': typeof AuthenticatedExerciciosRoute
   '/inicio': typeof AuthenticatedInicioRoute
+  '/instrutor': typeof AuthenticatedInstrutorRoute
   '/perfil': typeof AuthenticatedPerfilRoute
   '/plano': typeof AuthenticatedPlanoRoute
+  '/professor': typeof AuthenticatedProfessorRoute
   '/progresso': typeof AuthenticatedProgressoRoute
   '/treino': typeof AuthenticatedTreinoRoute
   '/rotina/$id': typeof AuthenticatedRotinaIdRoute
@@ -117,8 +133,10 @@ export interface FileRoutesById {
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/exercicios': typeof AuthenticatedExerciciosRoute
   '/_authenticated/inicio': typeof AuthenticatedInicioRoute
+  '/_authenticated/instrutor': typeof AuthenticatedInstrutorRoute
   '/_authenticated/perfil': typeof AuthenticatedPerfilRoute
   '/_authenticated/plano': typeof AuthenticatedPlanoRoute
+  '/_authenticated/professor': typeof AuthenticatedProfessorRoute
   '/_authenticated/progresso': typeof AuthenticatedProgressoRoute
   '/_authenticated/treino': typeof AuthenticatedTreinoRoute
   '/_authenticated/rotina/$id': typeof AuthenticatedRotinaIdRoute
@@ -132,8 +150,10 @@ export interface FileRouteTypes {
     | '/admin'
     | '/exercicios'
     | '/inicio'
+    | '/instrutor'
     | '/perfil'
     | '/plano'
+    | '/professor'
     | '/progresso'
     | '/treino'
     | '/rotina/$id'
@@ -145,8 +165,10 @@ export interface FileRouteTypes {
     | '/admin'
     | '/exercicios'
     | '/inicio'
+    | '/instrutor'
     | '/perfil'
     | '/plano'
+    | '/professor'
     | '/progresso'
     | '/treino'
     | '/rotina/$id'
@@ -159,8 +181,10 @@ export interface FileRouteTypes {
     | '/_authenticated/admin'
     | '/_authenticated/exercicios'
     | '/_authenticated/inicio'
+    | '/_authenticated/instrutor'
     | '/_authenticated/perfil'
     | '/_authenticated/plano'
+    | '/_authenticated/professor'
     | '/_authenticated/progresso'
     | '/_authenticated/treino'
     | '/_authenticated/rotina/$id'
@@ -224,6 +248,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedInicioRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/instrutor': {
+      id: '/_authenticated/instrutor'
+      path: '/instrutor'
+      fullPath: '/instrutor'
+      preLoaderRoute: typeof AuthenticatedInstrutorRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/perfil': {
       id: '/_authenticated/perfil'
       path: '/perfil'
@@ -236,6 +267,13 @@ declare module '@tanstack/react-router' {
       path: '/plano'
       fullPath: '/plano'
       preLoaderRoute: typeof AuthenticatedPlanoRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/professor': {
+      id: '/_authenticated/professor'
+      path: '/professor'
+      fullPath: '/professor'
+      preLoaderRoute: typeof AuthenticatedProfessorRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/progresso': {
@@ -266,8 +304,10 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
   AuthenticatedExerciciosRoute: typeof AuthenticatedExerciciosRoute
   AuthenticatedInicioRoute: typeof AuthenticatedInicioRoute
+  AuthenticatedInstrutorRoute: typeof AuthenticatedInstrutorRoute
   AuthenticatedPerfilRoute: typeof AuthenticatedPerfilRoute
   AuthenticatedPlanoRoute: typeof AuthenticatedPlanoRoute
+  AuthenticatedProfessorRoute: typeof AuthenticatedProfessorRoute
   AuthenticatedProgressoRoute: typeof AuthenticatedProgressoRoute
   AuthenticatedTreinoRoute: typeof AuthenticatedTreinoRoute
   AuthenticatedRotinaIdRoute: typeof AuthenticatedRotinaIdRoute
@@ -277,8 +317,10 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
   AuthenticatedExerciciosRoute: AuthenticatedExerciciosRoute,
   AuthenticatedInicioRoute: AuthenticatedInicioRoute,
+  AuthenticatedInstrutorRoute: AuthenticatedInstrutorRoute,
   AuthenticatedPerfilRoute: AuthenticatedPerfilRoute,
   AuthenticatedPlanoRoute: AuthenticatedPlanoRoute,
+  AuthenticatedProfessorRoute: AuthenticatedProfessorRoute,
   AuthenticatedProgressoRoute: AuthenticatedProgressoRoute,
   AuthenticatedTreinoRoute: AuthenticatedTreinoRoute,
   AuthenticatedRotinaIdRoute: AuthenticatedRotinaIdRoute,

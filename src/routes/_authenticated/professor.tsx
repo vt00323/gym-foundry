@@ -8,9 +8,9 @@ import { MobileShell } from "@/components/gym/MobileShell";
 import { PillButton } from "@/components/gym/PillButton";
 import { useAuthUser } from "@/hooks/use-auth-user";
 import { cap, exercisesQuery, toIndex } from "@/lib/exercises";
-import { bodyWeightsQuery, planQuery, routinesQuery, useDeleteRoutine, useSaveRoutine, useSetPlanDay, workoutsQuery } from "@/lib/queries";
+import { bodyWeightsQuery, planQuery, routinesQuery, useDeleteRoutine, useLoadStarter, useSaveRoutine, useSetPlanDay, workoutsQuery } from "@/lib/queries";
 import { myRoleQuery, sb } from "@/lib/roles";
-import { WEEKDAYS } from "@/lib/starter";
+import { STARTER_PLANS, WEEKDAYS } from "@/lib/starter";
 import type { RoutineExercise, RoutineRow } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -218,6 +218,7 @@ function StudentDetail({ student }: { student: Student }) {
 function Routines({ uid }: { uid: string }) {
   const routines = useQuery(routinesQuery(uid));
   const save = useSaveRoutine(uid);
+  const load = useLoadStarter(uid);
   const [editing, setEditing] = useState<string | "new" | null>(null);
   const del = useDeleteRoutine();
   if (editing)
@@ -238,6 +239,19 @@ function Routines({ uid }: { uid: string }) {
   return (
     <div className="space-y-3">
       <PillButton className="w-full" onClick={() => setEditing("new")}><Plus className="h-4 w-4" /> Nova rotina</PillButton>
+      <section className="space-y-2 rounded-3xl bg-card p-4">
+        <h3 className="text-sm font-bold">Planos prontos</h3>
+        <p className="text-xs text-muted-foreground">Aplique um plano completo na ficha deste aluno. Depois você pode editar cada rotina.</p>
+        {STARTER_PLANS.map((p) => (
+          <div key={p.id} className="flex items-center gap-3 rounded-2xl bg-background p-3">
+            <span className="min-w-0 flex-1">
+              <span className="block truncate text-sm font-bold">{p.name}</span>
+              <span className="block text-xs text-muted-foreground">{p.description}</span>
+            </span>
+            <PillButton size="md" variant="outline" disabled={load.isPending} onClick={() => confirm(`Aplicar "${p.name}" a este aluno? A semana atual dele será substituída.`) && load.mutate({ planId: p.id, rest: 90 })}>Aplicar</PillButton>
+          </div>
+        ))}
+      </section>
       {routines.data?.length === 0 && <p className="rounded-3xl bg-card p-6 text-center text-sm text-muted-foreground">Este aluno ainda não tem rotinas.</p>}
       {(routines.data ?? []).map((r) => (
         <div key={r.id} className="flex items-center gap-3 rounded-2xl bg-card p-4">

@@ -241,6 +241,9 @@ function AdminPage() {
       </nav>
 
       <div className="space-y-1 border-t border-border p-3 pb-[calc(env(safe-area-inset-bottom)+12px)]">
+        <Link to="/professor" className="flex h-11 items-center gap-3 rounded-xl px-3 text-sm font-semibold text-muted-foreground hover:bg-secondary hover:text-foreground">
+          <GraduationCap className="h-4 w-4" /> Área do Professor
+        </Link>
         <Link to="/inicio" className="flex h-11 items-center gap-3 rounded-xl px-3 text-sm font-semibold text-muted-foreground hover:bg-secondary hover:text-foreground">
           <ArrowLeft className="h-4 w-4" /> Voltar ao app
         </Link>
