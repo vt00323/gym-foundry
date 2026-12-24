@@ -30,7 +30,7 @@ function DesktopSidebar() {
   const active = useActiveWorkout();
 
   return (
-    <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-border bg-card lg:flex">
+    <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-border bg-card min-[900px]:flex">
       <div className="flex items-center gap-2 px-6 pb-6 pt-7">
         <Dumbbell className="h-6 w-6 text-primary" />
         <span className="font-display text-2xl font-extrabold tracking-tight">
@@ -83,14 +83,14 @@ export function MobileShell({ children, withNav = false, className }: MobileShel
     <div className="min-h-screen bg-muted/60">
       <div
         className={cn(
-          "relative mx-auto min-h-screen w-full max-w-md bg-background shadow-soft lg:flex lg:max-w-none lg:shadow-none",
-          withNav && "pb-28 lg:pb-0",
+          "relative mx-auto min-h-screen w-full max-w-md bg-background shadow-soft min-[900px]:flex min-[900px]:max-w-none min-[900px]:shadow-none",
+          withNav && "pb-28 min-[900px]:pb-0",
           className,
         )}
       >
         <DesktopSidebar />
         <div className="min-w-0 flex-1">
-          <div className="animate-page-in lg:mx-auto lg:w-full lg:max-w-5xl lg:px-8 lg:py-8">{children}</div>
+          <div className="animate-page-in min-[900px]:mx-auto min-[900px]:w-full min-[900px]:max-w-7xl min-[900px]:px-8 min-[900px]:py-8">{children}</div>
         </div>
         {withNav && <BottomNav />}
       </div>

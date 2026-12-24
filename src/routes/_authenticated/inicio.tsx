@@ -83,8 +83,8 @@ function HomePage() {
 
   return (
     <MobileShell withNav>
-      <header className="rounded-b-[32px] bg-gradient-header px-5 pb-6 pt-[calc(env(safe-area-inset-top)+18px)]">
-        <div className="flex items-center justify-between">
+      <header className="rounded-b-[32px] bg-gradient-header px-5 pb-6 pt-[calc(env(safe-area-inset-top)+18px)] min-[900px]:rounded-3xl min-[900px]:px-8 min-[900px]:pt-7 min-[900px]:pb-8">
+        <div className="flex items-center justify-between min-[900px]:hidden">
           <Logo className="h-8" />
           <div className="flex gap-2">
             <ThemeToggle />
@@ -93,12 +93,12 @@ function HomePage() {
             </Link>
           </div>
         </div>
-        <h1 className="mt-5 text-2xl font-extrabold text-header-foreground">{firstName ? `Olá, ${firstName}!` : "Olá!"}</h1>
+        <h1 className="mt-5 text-2xl font-extrabold text-header-foreground min-[900px]:mt-0 min-[900px]:text-3xl">{firstName ? `Olá, ${firstName}!` : "Olá!"}</h1>
         <p className="text-sm capitalize text-header-foreground/70">
           {now.toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" })}
         </p>
 
-        <ul className="mt-5 grid grid-cols-7 gap-1">
+        <ul className="mt-5 grid max-w-sm grid-cols-7 gap-1 min-[900px]:mt-6">
           {week.map((d) => {
             const isToday = dayKey(d) === dayKey(now);
             const trained = trainedDays.has(dayKey(d));
@@ -126,7 +126,9 @@ function HomePage() {
         </ul>
       </header>
 
-      <div className="space-y-4 px-5 pt-5 lg:grid lg:grid-cols-2 lg:gap-4 lg:space-y-0 lg:px-0 lg:pt-6">
+      <div className="space-y-4 px-5 pt-5 min-[900px]:px-0 min-[900px]:pt-6">
+        <div className="min-[900px]:grid min-[900px]:grid-cols-2 min-[900px]:items-start min-[900px]:gap-5">
+          <div className="space-y-4">
         {active ? (
           <Link to="/treino" className="flex items-center gap-3 rounded-3xl bg-primary p-4 text-primary-foreground shadow-glow">
             <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary-foreground/20">
@@ -185,6 +187,8 @@ function HomePage() {
           </section>
         )}
 
+          </div>
+          <div className="mt-4 space-y-4 min-[900px]:mt-0">
         <Link to="/plano" className="flex items-center gap-3 rounded-3xl bg-card p-4">
           <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary-soft text-primary">
             <CalendarDays className="h-6 w-6" />
@@ -244,6 +248,8 @@ function HomePage() {
           </span>
           <ChevronRight className="h-5 w-5 text-muted-foreground" />
         </Link>
+          </div>
+        </div>
       </div>
     </MobileShell>
   );
