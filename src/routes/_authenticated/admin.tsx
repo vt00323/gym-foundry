@@ -165,40 +165,89 @@ function AdminPage() {
     setMenuOpen(false);
   };
 
+  const counts: Partial<Record<Section, { n: number; warn: boolean }>> = {
+    contas: { n: accounts.length, warn: false },
+    vinculos: { n: unassigned.length, warn: true },
+    alertas: { n: alerts.length, warn: true },
+  };
+  const userEmail = (user as { email?: string }).email ?? "admin";
+
   const nav = (
-    <div className="flex h-full flex-col">
-      <div className="flex items-center gap-2 px-4 pb-4 pt-5">
-        <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-primary-foreground">
-          <Dumbbell className="h-5 w-5" />
-        </span>
-        <div>
-          <p className="text-sm font-extrabold leading-tight">GYM FOUNDRY</p>
-          <p className="text-[11px] text-muted-foreground">Gestão da academia</p>
+    <div className="flex h-full flex-col bg-card">
+      <div className="bg-gradient-header px-4 pb-5 pt-[calc(env(safe-area-inset-top)+20px)]">
+        <div className="flex items-center gap-3">
+          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-glow">
+            <Dumbbell className="h-6 w-6" />
+          </span>
+          <div className="min-w-0">
+            <p className="text-base font-extrabold leading-tight tracking-tight text-header-foreground">GYM FOUNDRY</p>
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-primary">Gestão</p>
+          </div>
+        </div>
+        <div className="mt-4 flex items-center gap-2.5 rounded-2xl bg-header-control/70 p-2.5">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-extrabold text-primary-foreground">
+            {userEmail.slice(0, 2).toUpperCase()}
+          </span>
+          <span className="min-w-0">
+            <span className="block truncate text-xs font-bold text-header-foreground">{userEmail}</span>
+            <span className="flex items-center gap-1 text-[10px] font-semibold text-header-foreground/60">
+              <ShieldCheck className="h-3 w-3 text-primary" /> Administrador
+            </span>
+          </span>
         </div>
       </div>
-      <nav className="flex-1 space-y-1 px-3">
-        {NAV.map((n) => (
-          <button
-            key={n.key}
-            type="button"
-            onClick={() => go(n.key)}
-            className={cn(
-              "flex h-11 w-full items-center gap-3 rounded-xl px-3 text-sm font-semibold transition-colors",
-              section === n.key ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-secondary hover:text-foreground",
-            )}
-          >
-            {n.icon}
-            <span className="flex-1 text-left">{n.label}</span>
-            {n.key === "alertas" && alerts.length > 0 && (
-              <span className="rounded-full bg-destructive px-1.5 text-[10px] font-bold text-destructive-foreground">{alerts.length}</span>
-            )}
-          </button>
-        ))}
+
+      <nav className="flex-1 overflow-y-auto px-3 pt-5">
+        <p className="px-3 pb-2 text-[10px] font-bold uppercase tracking-[0.14em] text-muted-foreground">Gestão</p>
+        <div className="space-y-1">
+          {NAV.map((n) => {
+            const on = section === n.key;
+            const c = counts[n.key];
+            return (
+              <button
+                key={n.key}
+                type="button"
+                onClick={() => go(n.key)}
+                aria-current={on ? "page" : undefined}
+                className={cn(
+                  "group relative flex h-12 w-full items-center gap-3 rounded-xl px-2 text-sm font-semibold transition-all",
+                  on ? "bg-primary-soft text-foreground" : "text-muted-foreground hover:bg-secondary hover:text-foreground",
+                )}
+              >
+                <span className={cn("absolute left-0 top-2.5 h-7 w-1 rounded-r-full bg-primary transition-opacity", on ? "opacity-100" : "opacity-0")} />
+                <span
+                  className={cn(
+                    "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-colors",
+                    on ? "bg-primary text-primary-foreground shadow-soft" : "bg-secondary group-hover:bg-card",
+                  )}
+                >
+                  {n.icon}
+                </span>
+                <span className="flex-1 text-left">{n.label}</span>
+                {c && c.n > 0 && (
+                  <span
+                    className={cn(
+                      "tabular min-w-6 rounded-full px-2 py-0.5 text-center text-[10px] font-bold",
+                      c.warn ? "bg-destructive text-destructive-foreground" : "bg-secondary text-muted-foreground",
+                    )}
+                  >
+                    {c.n}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
       </nav>
-      <div className="border-t border-border p-3">
+
+      <div className="space-y-1 border-t border-border p-3 pb-[calc(env(safe-area-inset-bottom)+12px)]">
         <Link to="/inicio" className="flex h-11 items-center gap-3 rounded-xl px-3 text-sm font-semibold text-muted-foreground hover:bg-secondary hover:text-foreground">
           <ArrowLeft className="h-4 w-4" /> Voltar ao app
         </Link>
+        <div className="flex items-center justify-between rounded-xl px-3 py-1 text-xs font-semibold text-muted-foreground">
+          Tema
+          <ThemeToggle />
+        </div>
       </div>
     </div>
   );
