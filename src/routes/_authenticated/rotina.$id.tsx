@@ -40,14 +40,14 @@ function RoutineEditor() {
   const routine = routines.data?.find((r) => r.id === id);
 
   const [name, setName] = useState("");
-  const [items, setItems] = useState<RoutineExercise[]>([]);
+  const [items, setItems] = useState<(RoutineExercise & { key: string })[]>([]);
   const [pickerOpen, setPickerOpen] = useState(false);
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
     if (routine && !loaded) {
       setName(routine.name);
-      setItems(routine.exercises);
+      setItems(routine.exercises.map((e) => ({ ...e, key: crypto.randomUUID() })));
       setLoaded(true);
     }
   }, [routine, loaded]);
@@ -64,7 +64,7 @@ function RoutineEditor() {
 
   const onSave = async () => {
     if (!name.trim()) return toast.error("Dê um nome à rotina");
-    await save.mutateAsync({ id, name: name.trim(), exercises: items });
+    await save.mutateAsync({ id, name: name.trim(), exercises: items.map(({ key, ...r }) => r) });
     toast.success("Rotina salva!");
     navigate({ to: "/plano" });
   };
@@ -106,7 +106,7 @@ function RoutineEditor() {
           items.map((it, i) => {
             const e = idx.get(it.exerciseId);
             return (
-              <div key={`${it.exerciseId}-${i}`} className="rounded-2xl bg-card p-3">
+              <div key={it.key} className="rounded-2xl bg-card p-3">
                 <div className="flex items-center gap-3">
                   <ExerciseBadge exercise={e} />
                   <div className="min-w-0 flex-1">
@@ -145,7 +145,7 @@ function RoutineEditor() {
         </PillButton>
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-40 mx-auto w-full max-w-md border-t border-border bg-background/95 px-4 pb-[calc(env(safe-area-inset-bottom)+14px)] pt-3 backdrop-blur">
+      <div className="fixed inset-x-0 bottom-0 z-40 mx-auto w-full max-w-md border-t border-border bg-background/95 px-4 pb-[calc(env(safe-area-inset-bottom)+14px)] pt-3 backdrop-blur lg:static lg:mx-auto lg:max-w-3xl lg:border-0 lg:bg-transparent lg:px-8 lg:pb-10 lg:pt-4 lg:backdrop-blur-none">
         <PillButton className="w-full" onClick={onSave} loading={save.isPending} disabled={!loaded}>
           Salvar rotina
         </PillButton>
@@ -155,7 +155,7 @@ function RoutineEditor() {
         open={pickerOpen}
         onOpenChange={setPickerOpen}
         onPick={(ids) =>
-          setItems((l) => [...l, ...ids.map((exerciseId) => ({ exerciseId, sets: 3, reps: 10, rest: profile.data?.default_rest ?? 90 }))])
+          setItems((l) => [...l, ...ids.map((exerciseId) => ({ key: crypto.randomUUID(), exerciseId, sets: 3, reps: 10, rest: profile.data?.default_rest ?? 90 }))])
         }
       />
     </MobileShell>

@@ -81,9 +81,9 @@ function PlanPage() {
         }
       />
 
-      <section className="px-5 pt-5">
+      <section className="px-5 pt-5 lg:px-0">
         <h2 className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Semana</h2>
-        <ul className="mt-3 space-y-2">
+        <ul className="mt-3 space-y-2 lg:grid lg:grid-cols-2 lg:gap-3 lg:space-y-0">
           {loading
             ? Array.from({ length: 7 }).map((_, i) => <Skeleton key={i} className="h-15 rounded-2xl" />)
             : WEEK_ORDER.map((d) => {
@@ -122,7 +122,7 @@ function PlanPage() {
         </ul>
       </section>
 
-      <section className="px-5 pt-7">
+      <section className="px-5 pt-7 lg:px-0">
         <div className="flex items-center justify-between">
           <h2 className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Rotinas</h2>
           <PillButton size="sm" variant="soft" onClick={newRoutine} loading={saveRoutine.isPending}>
@@ -140,7 +140,7 @@ function PlanPage() {
             }
           />
         ) : (
-          <ul className="mt-3 space-y-2">
+          <ul className="mt-3 space-y-2 lg:grid lg:grid-cols-2 lg:gap-3 lg:space-y-0">
             {(routines.data ?? []).map((r) => (
               <li key={r.id} className="flex items-center gap-2 rounded-2xl bg-card p-3">
                 <Link to="/rotina/$id" params={{ id: r.id }} className="min-w-0 flex-1">

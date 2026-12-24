@@ -42,7 +42,7 @@ function ExercisesPage() {
           />
         </div>
       </PageHeader>
-      <div className="space-y-4 px-5 pt-4">
+      <div className="space-y-4 px-5 pt-4 lg:px-0">
         <FilterChips bp={f.bp} setBp={f.setBp} eq={f.eq} setEq={f.setEq} />
         {ex.isError ? (
           <ErrorState message={ex.error.message} onRetry={() => ex.refetch()} />
@@ -57,7 +57,7 @@ function ExercisesPage() {
         ) : (
           <>
             <p className="text-xs text-muted-foreground">{f.results.length} resultados</p>
-            <ul className="space-y-2">
+            <ul className="space-y-2 lg:grid lg:grid-cols-2 lg:gap-2 lg:space-y-0">
               {f.results.slice(0, limit).map((e) => (
                 <li key={e.id}>
                   <ExerciseRow exercise={e} onClick={() => setOpen(e)} right={<ChevronRight className="h-4 w-4 text-muted-foreground" />} />

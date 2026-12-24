@@ -126,7 +126,7 @@ function HomePage() {
         </ul>
       </header>
 
-      <div className="space-y-4 px-5 pt-5">
+      <div className="space-y-4 px-5 pt-5 lg:grid lg:grid-cols-2 lg:gap-4 lg:space-y-0 lg:px-0 lg:pt-6">
         {active ? (
           <Link to="/treino" className="flex items-center gap-3 rounded-3xl bg-primary p-4 text-primary-foreground shadow-glow">
             <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary-foreground/20">

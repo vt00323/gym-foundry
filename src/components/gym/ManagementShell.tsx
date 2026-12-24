@@ -33,3 +33,7 @@ export function ManagementStat({ label, value, detail, accent }: { label: string
 export function ManagementEmpty({ title, description }: { title: string; description: string }) {
   return <div className="rounded-xl border border-dashed border-border px-5 py-10 text-center"><p className="font-semibold">{title}</p><p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-muted-foreground">{description}</p></div>;
 }
+/** Tela limpa (sem navegação do aluno) para carregamento, acesso restrito e erros de papel. */
+export function ManagementGate({ loading, title, description, action }: { loading?: boolean; title: string; description?: string; action?: ReactNode }) {
+  return <div className="management flex min-h-screen items-center justify-center bg-background px-5 text-foreground"><div className="w-full max-w-sm rounded-xl border border-border bg-card p-8 text-center">{loading ? <p role="status" className="text-sm text-muted-foreground">{title}</p> : <><p className="mb-2 font-mono text-[10px] uppercase tracking-[0.2em] text-primary">GYM FOUNDRY</p><h1 className="font-display text-2xl font-bold tracking-tight">{title}</h1>{description && <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{description}</p>}{action && <div className="mt-6 flex justify-center">{action}</div>}</>}</div></div>;
+}

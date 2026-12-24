@@ -66,7 +66,7 @@ function ProgressPage() {
         </div>
       </PageHeader>
 
-      <div className="px-5 pt-5">
+      <div className="px-5 pt-5 lg:px-0">
         {workouts.isError ? (
           <ErrorState message={workouts.error.message} onRetry={() => workouts.refetch()} />
         ) : workouts.isLoading ? (
@@ -113,8 +113,8 @@ function Summary({ list, idx }: { list: WorkoutRow[]; idx: ReturnType<typeof toI
   const maxPart = Math.max(1, ...parts.map((p) => p[1]));
 
   return (
-    <div className="space-y-4">
-      <div className="grid grid-cols-3 gap-2">
+    <div className="space-y-4 lg:grid lg:grid-cols-2 lg:items-start lg:gap-4 lg:space-y-0">
+      <div className="grid grid-cols-3 gap-2 lg:col-span-2">
         <Stat label="Treinos" value={String(list.length)} />
         <Stat label="Volume" value={`${fmtKg(Math.round(totalVolume / 100) / 10)} t`} />
         <Stat label="Tempo" value={`${Math.round(totalTime / 3600)} h`} />
@@ -203,7 +203,7 @@ function Records({ list, idx }: { list: WorkoutRow[]; idx: ReturnType<typeof toI
 
   return (
     <>
-      <ul className="space-y-2">
+      <ul className="space-y-2 lg:col-span-2 lg:grid lg:grid-cols-2 lg:gap-2 lg:space-y-0 lg:items-start">
         {records.map((r) => {
           const e = idx.get(r.exerciseId);
           return (
@@ -273,7 +273,7 @@ function History({ list, idx }: { list: WorkoutRow[]; idx: ReturnType<typeof toI
 
   return (
     <>
-      <ul className="space-y-2">
+      <ul className="space-y-2 lg:grid lg:grid-cols-2 lg:gap-2 lg:space-y-0 lg:items-start">
         {list.map((w) => (
           <li key={w.id}>
             <button type="button" onClick={() => setOpen(w)} className="flex w-full items-center gap-3 rounded-2xl bg-card p-3 text-left">

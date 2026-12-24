@@ -87,7 +87,7 @@ function InstructorPage() {
         </p>
       </header>
 
-      <div className="space-y-4 px-5 pb-8 pt-5">
+      <div className="space-y-4 px-5 pb-8 pt-5 lg:mx-auto lg:max-w-3xl lg:px-0">
         <section className="space-y-3 rounded-3xl bg-card p-5">
           <div className="flex flex-wrap gap-2">
             {KINDS.map((k) => (

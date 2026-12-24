@@ -20,11 +20,24 @@ export const staffRequestsQuery = (uid: string) => queryOptions({ queryKey: ["st
  return (data ?? []).map(r => ({...r,name:names.get(r.student_id) || "Aluno sem nome"}));
 }});
 export const teacherStudentsQuery = (uid: string, admin: boolean) => queryOptions({queryKey:["teacher_students_list",uid,admin],queryFn:async(): Promise<Student[]> => {
- let query = supabase.from("teacher_students").select("student_id").order("student_id"); if(!admin) query=query.eq("teacher_id",uid);
- const {data:links,error} = await query; if(error) throw error;
- return Promise.all((links ?? []).map(async link => {
-  const [profile,last] = await Promise.all([supabase.from("profiles").select("display_name").eq("id",link.student_id).maybeSingle(),supabase.from("workouts").select("started_at").eq("user_id",link.student_id).order("started_at",{ascending:false}).limit(1).maybeSingle()]);
-  if(profile.error) throw profile.error; if(last.error) throw last.error;
-  return {id:link.student_id,name:profile.data?.display_name || "Aluno sem nome",last:last.data?.started_at ?? null};
- }));
+ let ids: string[];
+ if(admin){
+  const {data:roles,error}=await supabase.from("user_roles").select("user_id").eq("role","aluno");
+  if(error) throw error;
+  ids=[...new Set((roles ?? []).map(r => r.user_id))];
+ }else{
+  const {data:links,error}=await supabase.from("teacher_students").select("student_id").eq("teacher_id",uid).order("student_id");
+  if(error) throw error;
+  ids=[...new Set((links ?? []).map(l => l.student_id))];
+ }
+ if(!ids.length) return [];
+ const [profiles,workouts]=await Promise.all([
+  supabase.from("profiles").select("id,display_name").in("id",ids),
+  supabase.from("workouts").select("user_id,started_at").in("user_id",ids).order("started_at",{ascending:false}).limit(5000),
+ ]);
+ if(profiles.error) throw profiles.error; if(workouts.error) throw workouts.error;
+ const names=new Map((profiles.data ?? []).map(p => [p.id,p.display_name]));
+ const last=new Map<string,string>();
+ for(const w of workouts.data ?? []) if(!last.has(w.user_id)) last.set(w.user_id,w.started_at);
+ return ids.map(id => ({id,name:names.get(id) || "Aluno sem nome",last:last.get(id) ?? null}));
 }});

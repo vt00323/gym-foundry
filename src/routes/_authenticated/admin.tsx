@@ -4,7 +4,7 @@ import { Activity, ArrowUpRight, LayoutDashboard, Link2, MessageSquare, ShieldCh
 import { useAuthUser } from "@/hooks/use-auth-user";
 import { myRoleQuery } from "@/lib/roles";
 import { adminOverviewQuery, daysSince, personName, staffRequestsQuery, type Account } from "@/lib/gym-management";
-import { ManagementShell, ManagementCard, ManagementStat, ManagementEmpty } from "@/components/gym/ManagementShell";
+import { ManagementShell, ManagementCard, ManagementStat, ManagementEmpty, ManagementGate } from "@/components/gym/ManagementShell";
 import { AdminAccounts } from "@/components/gym/AdminAccounts";
 import { StaffInbox } from "@/components/gym/StaffInbox";
 export const Route = createFileRoute("/_authenticated/admin")({
@@ -21,9 +21,9 @@ function AdminPage(){
  const alerts=students.filter(a=>{const days=daysSince(a.last_workout);return days===null||days>=7;});const unassigned=students.filter(a=>!a.teacher_id);const pending=requests.data?.filter(r=>r.status!=="concluido").length??0;
  const go=(id:string)=>navigate({search:{section:id}});
  const items=[{id:"geral",label:"Visão geral",icon:<LayoutDashboard className="h-4 w-4"/>},{id:"contas",label:"Pessoas e acessos",icon:<Users className="h-4 w-4"/>},{id:"vinculos",label:"Professores e alunos",icon:<Link2 className="h-4 w-4"/>,count:unassigned.length},{id:"alertas",label:"Acompanhamento",icon:<Activity className="h-4 w-4"/>,count:alerts.length},{id:"chamados",label:"Chamados",icon:<MessageSquare className="h-4 w-4"/>,count:pending}];
- if(role.isLoading)return <p className="p-8 text-muted-foreground">Carregando seu espaço…</p>;
- if(role.isError)return <p className="p-8">Não foi possível verificar seu acesso. <button onClick={()=>role.refetch()}>Tentar novamente</button></p>;
- if(role.data!=="admin")return <div className="p-8"><h1 className="text-xl font-bold">Acesso restrito</h1><p className="my-3">Esta área é só para administradores.</p><Link to="/inicio" className="text-primary">Voltar ao início</Link></div>;
+ if(role.isLoading)return <ManagementGate loading title="Carregando seu espaço…"/>;
+ if(role.isError)return <ManagementGate title="Não foi possível verificar seu acesso" description="Tente novamente em instantes." action={<button type="button" onClick={()=>role.refetch()} className="text-sm font-semibold text-primary">Tentar novamente</button>}/>;
+ if(role.data!=="admin")return <ManagementGate title="Acesso restrito" description="Esta área é só para administradores." action={<Link to="/inicio" className="text-sm font-semibold text-primary">Voltar ao início</Link>}/>;
  const loading=overview.isLoading;const value=(n:number)=>loading?"—":n;
  return <ManagementShell area="Administração" title={sections[section]} subtitle={section==="geral"?"Menos números soltos. Mais clareza sobre quem precisa de você hoje.":section==="contas"?"Gerencie as permissões de quem faz parte da academia.":section==="vinculos"?"Cada aluno com um professor responsável pelo seu acompanhamento.":section==="alertas"?"Ausência de registros no app não significa ausência na academia. Use estes sinais para conversar.":"Dúvidas e pedidos dos alunos, com contexto e resposta."} items={items} current={section} onSelect={go} action={section==="geral"?<button type="button" onClick={()=>go("contas")} className="flex items-center gap-2 rounded-lg bg-primary px-4 py-3 text-sm font-bold text-primary-foreground">Gerenciar pessoas <ArrowUpRight className="h-4 w-4"/></button>:undefined}>
  {overview.isError?<ManagementEmpty title="Não foi possível carregar a gestão" description="Tente atualizar os dados antes de continuar."/>:overview.isLoading?<p role="status" className="py-8 text-sm text-muted-foreground">Carregando dados da academia…</p>:<>

@@ -80,9 +80,9 @@ function StartView() {
         )}
       </PageHeader>
 
-      <section className="px-5 pt-6">
+      <section className="px-5 pt-6 lg:px-0">
         <h2 className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Suas rotinas</h2>
-        <ul className="mt-3 space-y-2">
+        <ul className="mt-3 space-y-2 lg:grid lg:grid-cols-2 lg:gap-3 lg:space-y-0">
           {!routines.isSuccess
             ? Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-16 rounded-2xl" />)
             : routines.data.map((r) => (
@@ -241,7 +241,7 @@ function ActiveView({ workout }: { workout: ActiveWorkout }) {
         </div>
       </header>
 
-      <div className="space-y-4 px-4 pt-4">
+      <div className="space-y-4 px-4 pt-4 lg:grid lg:grid-cols-2 lg:items-start lg:gap-4 lg:space-y-0 lg:px-0">
         {workout.exercises.map((item, i) => (
           <ExerciseCard
             key={item.id ?? `${item.exerciseId}-${i}`}
@@ -262,13 +262,13 @@ function ActiveView({ workout }: { workout: ActiveWorkout }) {
             onRemove={() => updateActive((w) => ({ ...w, exercises: w.exercises.filter((_, j) => j !== i) }))}
           />
         ))}
-        <PillButton variant="outline" className="w-full border-dashed" onClick={() => setPickerOpen(true)}>
+        <PillButton variant="outline" className="w-full border-dashed lg:col-span-2" onClick={() => setPickerOpen(true)}>
           <Plus className="h-4 w-4" /> Adicionar exercício
         </PillButton>
       </div>
 
       {restLeft > 0 && (
-        <div className="fixed inset-x-0 bottom-0 z-40 mx-auto w-full max-w-md px-4 pb-[calc(env(safe-area-inset-bottom)+14px)]">
+        <div className="fixed inset-x-0 bottom-0 z-40 mx-auto w-full max-w-md px-4 pb-[calc(env(safe-area-inset-bottom)+14px)] lg:sticky lg:bottom-6 lg:mx-0 lg:max-w-none lg:px-0 lg:pb-0">
           <div className="animate-pop overflow-hidden rounded-2xl bg-header shadow-float">
             <div className="h-1 bg-primary transition-all" style={{ width: `${(restLeft / Math.max(1, workout.restTotal)) * 100}%` }} />
             <div className="flex items-center gap-3 p-3">

@@ -80,7 +80,7 @@ function ProfilePage() {
         </div>
       </header>
 
-      <div className="space-y-4 px-5 pt-5">
+      <div className="space-y-4 px-5 pt-5 lg:mx-auto lg:max-w-2xl lg:px-0">
         <section className="space-y-4 rounded-3xl bg-card p-5">
           <label className="block">
             <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Nome</span>
