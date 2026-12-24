@@ -67,7 +67,7 @@ function TrainingConsole() {
 
   return (
     <section aria-label="Demonstração do produto" className="relative mx-auto w-full max-w-[1440px] px-5 pb-20 md:px-10 md:pb-28">
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,1.15fr)_minmax(340px,0.85fr)] xl:items-stretch">
+      <div className="grid gap-6 min-[1320px]:grid-cols-[minmax(0,1fr)_minmax(0,0.92fr)] min-[1320px]:items-stretch">
         <div className="relative overflow-hidden rounded-3xl border border-brand-white/10 bg-card p-5 sm:p-7 lg:p-8">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-brand-white/10 pb-5">
             <div>
@@ -170,8 +170,8 @@ function Landing() {
         <img src={heroImg} alt="Atleta se preparando para um levantamento com barra" width={1280} height={1600} fetchPriority="high" className="absolute inset-y-16 right-0 -z-10 h-[calc(100%-4rem)] w-full object-cover object-[65%_center] opacity-50 sm:inset-y-20 sm:h-[calc(100%-5rem)] sm:w-[78%] sm:opacity-65 lg:w-[64%] lg:object-[center_35%]" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-brand-black via-brand-black/75 to-transparent" />
         <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-brand-black to-transparent" />
-        <div className="mx-auto grid min-h-[calc(100svh-7rem)] max-w-[1440px] items-end gap-10 px-5 md:px-10 xl:grid-cols-[minmax(0,1fr)_minmax(420px,0.82fr)] xl:items-center xl:gap-12 xl:min-h-[calc(100svh-7rem)]">
-          <div className="max-w-3xl pb-6 lg:pb-0">
+        <div className="mx-auto flex min-h-[calc(100svh-5rem)] max-w-[1440px] flex-col justify-end gap-10 px-5 pb-10 md:min-h-[calc(100svh-6rem)] md:px-10 md:pb-12 min-[1320px]:grid min-[1320px]:min-h-[calc(100svh-7rem)] min-[1320px]:grid-cols-[minmax(0,1fr)_minmax(0,0.92fr)] min-[1320px]:items-center min-[1320px]:gap-12 min-[1320px]:pb-0">
+          <div className="w-full max-w-3xl pb-0 min-[1320px]:pb-0">
             <p className="mb-5 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.22em] text-brand-white/65 sm:text-xs"><span className="h-px w-8 bg-primary" /> Treino com método · GYM FOUNDRY</p>
             <h1 className="font-display text-[clamp(3.5rem,10vw,8.8rem)] font-black uppercase leading-[0.84] tracking-[-0.015em]">
               <span className="block whitespace-nowrap">Treine.</span>
@@ -185,7 +185,7 @@ function Landing() {
             </div>
             <a href="#console" className="mt-8 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-brand-white/50 transition-colors hover:text-primary"><ArrowDown className="h-4 w-4" /> Veja como funciona</a>
           </div>
-          <div id="console" className="pb-1 xl:pb-0"><TrainingConsole /></div>
+          <div id="console" className="w-full pb-1 min-[1320px]:pb-0"><TrainingConsole /></div>
         </div>
       </header>
 
