@@ -39,6 +39,43 @@ export type Database = {
         }
         Relationships: []
       }
+      instructor_requests: {
+        Row: {
+          created_at: string
+          id: string
+          kind: string
+          message: string
+          reply: string | null
+          status: string
+          student_id: string
+          teacher_id: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          kind?: string
+          message: string
+          reply?: string | null
+          status?: string
+          student_id: string
+          teacher_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          kind?: string
+          message?: string
+          reply?: string | null
+          status?: string
+          student_id?: string
+          teacher_id?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       plan_days: {
         Row: {
           routine_id: string
@@ -128,6 +165,38 @@ export type Database = {
         }
         Relationships: []
       }
+      teacher_students: {
+        Row: {
+          student_id: string
+          teacher_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          student_id: string
+          teacher_id: string
+        }
+        Update: {
+          student_id?: string
+          teacher_id?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
       workouts: {
         Row: {
           created_at: string
@@ -184,10 +253,15 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      admin_overview: { Args: Record<PropertyKey, never>; Returns: Json }
+      gf_has_role: {
+        Args: { _role: Database["public"]["Enums"]["app_role"]; _uid: string }
+        Returns: boolean
+      }
+      gf_is_teacher_of: { Args: { _student: string }; Returns: boolean }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "professor" | "aluno"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -314,6 +388,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "professor", "aluno"],
+    },
   },
 } as const
