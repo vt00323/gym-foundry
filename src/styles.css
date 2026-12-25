@@ -206,7 +206,7 @@
 }
 
 @utility animate-page-in {
-  animation: page-in 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: page-in 0.38s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 @utility animate-fade-up {
@@ -222,6 +222,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .animate-page-in,
+  .animate-fade-up,
   .animate-float,
   .animate-pop {
     animation: none;
@@ -277,7 +279,7 @@
 #lovable-badge,
 [class*="lovable-badge"],
 [id*="lovable-badge"],
-iframe[src*="lovable"] {
+iframe[src*="lovable-badge"] {
   display: none !important;
   visibility: hidden !important;
   pointer-events: none !important;
@@ -294,5 +296,10 @@ iframe[src*="lovable"] {
 }
 
 @layer base {
-  button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+}
+
+/* Avoid automatic zoom when editing fields on small touch screens. */
+@media (max-width: 899px) and (pointer: coarse) {
+  input, select, textarea { font-size: 16px; }
 }

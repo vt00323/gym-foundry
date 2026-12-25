@@ -7,7 +7,7 @@ import { ExerciseBadge, ExercisePicker } from "@/components/gym/ExerciseBits";
 import { MobileShell } from "@/components/gym/MobileShell";
 import { PillButton } from "@/components/gym/PillButton";
 import { Stepper } from "@/components/gym/Stepper";
-import { EmptyState } from "@/components/gym/StateViews";
+import { EmptyState, ErrorState } from "@/components/gym/StateViews";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useAuthUser } from "@/hooks/use-auth-user";
 import { cap, exercisesQuery, label, TARGETS, toIndex } from "@/lib/exercises";
@@ -69,6 +69,9 @@ function RoutineEditor() {
     navigate({ to: "/plano" });
   };
 
+  if (routines.isError)
+    return <MobileShell><ErrorState message="Não foi possível carregar a rotina." onRetry={() => routines.refetch()} /></MobileShell>;
+
   if (routines.isSuccess && !routine)
     return (
       <MobileShell>
@@ -97,7 +100,7 @@ function RoutineEditor() {
         />
       </header>
 
-      <div className="space-y-3 px-4 pt-4">
+      <div className="mx-auto max-w-3xl space-y-3 px-4 pt-4">
         {!loaded ? (
           Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="h-36 rounded-2xl" />)
         ) : items.length === 0 ? (
@@ -107,13 +110,13 @@ function RoutineEditor() {
             const e = idx.get(it.exerciseId);
             return (
               <div key={it.key} className="rounded-2xl bg-card p-3">
-                <div className="flex items-center gap-3">
+                <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 sm:flex">
                   <ExerciseBadge exercise={e} />
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-bold">{e ? cap(e.n) : "Carregando…"}</p>
                     {e && <p className="text-xs text-muted-foreground">{label(TARGETS, e.tg)}</p>}
                   </div>
-                  <div className="flex items-center">
+                  <div className="col-span-2 flex items-center justify-end sm:ml-auto">
                     <IconBtn label="Subir" onClick={() => move(i, -1)} disabled={i === 0}>
                       <ArrowUp className="h-4 w-4" />
                     </IconBtn>
@@ -145,7 +148,7 @@ function RoutineEditor() {
         </PillButton>
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-40 mx-auto w-full max-w-md border-t border-border bg-background/95 px-4 pb-[calc(env(safe-area-inset-bottom)+14px)] pt-3 backdrop-blur lg:static lg:mx-auto lg:max-w-3xl lg:border-0 lg:bg-transparent lg:px-8 lg:pb-10 lg:pt-4 lg:backdrop-blur-none">
+      <div className="fixed inset-x-0 bottom-0 z-40 mx-auto w-full max-w-md border-t border-border bg-background/95 px-4 pb-[calc(env(safe-area-inset-bottom)+14px)] pt-3 backdrop-blur min-[900px]:static min-[900px]:mx-auto min-[900px]:max-w-3xl min-[900px]:border-0 min-[900px]:bg-transparent min-[900px]:px-8 min-[900px]:pb-10 min-[900px]:pt-4 min-[900px]:backdrop-blur-none">
         <PillButton className="w-full" onClick={onSave} loading={save.isPending} disabled={!loaded}>
           Salvar rotina
         </PillButton>

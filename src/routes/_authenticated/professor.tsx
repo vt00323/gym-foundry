@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 import { ChevronRight, MessageSquare, Search, Users } from "lucide-react";
 import { ManagementEmpty, ManagementGate, ManagementShell } from "@/components/gym/ManagementShell";
+import { ErrorState } from "@/components/gym/StateViews";
 import { StaffInbox } from "@/components/gym/StaffInbox";
 import { StudentRoutines, StudentWeek } from "@/components/gym/StudentRoutines";
 import { useAuthUser } from "@/hooks/use-auth-user";
@@ -218,6 +219,7 @@ function StudentDetail({ student, onBack }: { student: Student; onBack: () => vo
 function History({ uid }: { uid: string }) {
   const ws = useQuery(workoutsQuery(uid));
   if (ws.isLoading) return <p className="py-4 text-sm text-muted-foreground">Carregando…</p>;
+  if (ws.isError) return <ErrorState message="Não foi possível carregar o histórico." onRetry={() => ws.refetch()} />;
   if (!ws.data?.length) return <p className="rounded-xl bg-card p-6 text-center text-sm text-muted-foreground">Nenhum treino registrado.</p>;
   return (
     <ul className="space-y-2">
@@ -238,6 +240,7 @@ function Weight({ uid }: { uid: string }) {
   const bw = useQuery(bodyWeightsQuery(uid));
   const data = bw.data ?? [];
   if (bw.isLoading) return <p className="py-4 text-sm text-muted-foreground">Carregando…</p>;
+  if (bw.isError) return <ErrorState message="Não foi possível carregar os pesos." onRetry={() => bw.refetch()} />;
   if (!data.length) return <p className="rounded-xl bg-card p-6 text-center text-sm text-muted-foreground">Nenhum peso registrado.</p>;
   const delta = data[data.length - 1].weight - data[0].weight;
   return (

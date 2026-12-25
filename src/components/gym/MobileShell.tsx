@@ -30,7 +30,7 @@ function DesktopSidebar() {
   const active = useActiveWorkout();
 
   return (
-    <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-border bg-card min-[900px]:flex">
+    <aside className="sticky top-0 hidden h-dvh w-56 shrink-0 flex-col overflow-y-auto overscroll-contain min-[1200px]:w-64 border-r border-border bg-card min-[900px]:flex">
       <div className="flex items-center gap-2 px-6 pb-6 pt-7">
         <Dumbbell className="h-6 w-6 text-primary" />
         <span className="font-display text-2xl font-extrabold tracking-tight">
@@ -90,7 +90,7 @@ export function MobileShell({ children, withNav = false, className }: MobileShel
       >
         <DesktopSidebar />
         <div className="min-w-0 flex-1">
-          <div className="animate-page-in min-[900px]:mx-auto min-[900px]:w-full min-[900px]:max-w-7xl min-[900px]:px-8 min-[900px]:py-8">{children}</div>
+          <div className="animate-page-in min-[900px]:mx-auto min-[900px]:w-full min-[900px]:max-w-7xl min-[900px]:px-6 min-[900px]:py-6 min-[1200px]:px-8 min-[1200px]:py-8">{children}</div>
         </div>
         {withNav && <BottomNav />}
       </div>
@@ -101,9 +101,9 @@ export function MobileShell({ children, withNav = false, className }: MobileShel
 /** Cabeçalho escuro com brilho laranja, padrão das telas principais. */
 export function PageHeader({ title, subtitle, right, children }: { title: string; subtitle?: string; right?: ReactNode; children?: ReactNode }) {
   return (
-    <header className="rounded-b-[28px] bg-gradient-header px-5 pb-6 pt-[calc(env(safe-area-inset-top)+20px)] lg:rounded-3xl lg:px-8 lg:pt-7 lg:pb-8">
-      <div className="flex items-start justify-between gap-3">
-        <div>
+    <header className="rounded-b-[28px] bg-gradient-header px-5 pb-6 pt-[calc(env(safe-area-inset-top)+20px)] min-[900px]:rounded-3xl min-[900px]:px-6 min-[900px]:pt-7 min-[900px]:pb-8">
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
+        <div className="min-w-0 break-words">
           <h1 className="text-2xl font-extrabold tracking-tight text-header-foreground lg:text-3xl">{title}</h1>
           {subtitle && <p className="mt-0.5 text-sm capitalize text-header-foreground/70">{subtitle}</p>}
         </div>

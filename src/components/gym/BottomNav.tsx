@@ -33,7 +33,7 @@ export function BottomNav() {
   return (
     <nav
       aria-label="Navegação principal"
-      className="fixed inset-x-0 bottom-0 z-40 mx-auto w-full max-w-md border-t border-border bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur min-[900px]:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 mx-auto w-full border-t border-border bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur min-[900px]:hidden"
     >
       <ul className="grid grid-cols-5 items-end">
         {LEFT.map((i) => (

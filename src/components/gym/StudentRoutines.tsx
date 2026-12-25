@@ -89,18 +89,20 @@ function Editor({ routine, saving, onSave, onCancel }: { routine?: RoutineRow; s
       <input value={name} onChange={(e) => setName(e.target.value)} maxLength={40} placeholder="Nome da rotina (ex.: Treino A – Peito)" aria-label="Nome da rotina" className="h-12 w-full rounded-xl bg-input px-4 text-sm outline-none ring-1 ring-transparent focus:ring-primary" />
       {ex.map((e, i) => (
         <div key={e.key} className="space-y-3 rounded-lg border border-border bg-card p-4">
-          <div className="flex items-center gap-3">
+          <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 sm:flex">
             <ExerciseBadge exercise={idx.get(e.exerciseId)} />
             <span className="min-w-0 flex-1 truncate text-sm font-semibold">{cap(idx.get(e.exerciseId)?.n ?? e.exerciseId)}</span>
-            <button type="button" aria-label="Subir" onClick={() => move(i, -1)} className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-muted-foreground"><ArrowUp className="h-4 w-4" /></button>
-            <button type="button" aria-label="Descer" onClick={() => move(i, 1)} className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-muted-foreground"><ArrowDown className="h-4 w-4" /></button>
-            <button type="button" aria-label="Remover" onClick={() => setEx((l) => l.filter((_, j) => j !== i))} className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-destructive"><Trash2 className="h-4 w-4" /></button>
+            <div className="col-span-2 flex justify-end gap-2 sm:ml-auto">
+            <button type="button" aria-label="Subir" onClick={() => move(i, -1)} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border text-muted-foreground"><ArrowUp className="h-4 w-4" /></button>
+            <button type="button" aria-label="Descer" onClick={() => move(i, 1)} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border text-muted-foreground"><ArrowDown className="h-4 w-4" /></button>
+            <button type="button" aria-label="Remover" onClick={() => setEx((l) => l.filter((_, j) => j !== i))} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border text-destructive"><Trash2 className="h-4 w-4" /></button>
+            </div>
           </div>
           <div className="grid grid-cols-3 gap-2 text-center text-[11px] font-semibold text-muted-foreground">
             {([["Séries", "sets", 1], ["Reps", "reps", 1], ["Descanso (s)", "rest", 0]] as const).map(([l, k, min]) => (
               <label key={k}>
                 {l}
-                <input type="number" inputMode="numeric" min={min} value={e[k]} onChange={(ev) => set(i, { [k]: num(ev.target.value, min) })} className="mt-1 h-10 w-full rounded-lg bg-input text-center text-sm text-foreground outline-none ring-1 ring-transparent focus:ring-primary" />
+                <input type="number" inputMode="numeric" min={min} value={e[k]} onChange={(ev) => set(i, { [k]: num(ev.target.value, min) })} className="mt-1 h-10 w-full min-w-0 rounded-lg bg-input text-center text-sm text-foreground outline-none ring-1 ring-transparent focus:ring-primary" />
               </label>
             ))}
           </div>
